@@ -171,17 +171,21 @@
     }
 
     .official-logo-stage {
-      background: radial-gradient(circle at 50% 42%, #1A283B 0%, #111B29 58%, #0B131E 100%);
+      background: radial-gradient(circle at 50% 35%, #1A283B 0%, #111B29 65%, #0B131E 100%);
+      border: 1px solid rgba(203, 213, 225, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px -18px rgba(0, 0, 0, 0.85);
     }
 
     /* Hero Cyber Matrix Grid (Exact 40x40px LCS Motif) */
     .bg-cyber-matrix {
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 70% 55% at 72% 28%, rgba(24, 162, 214, 0.12) 0%, rgba(11, 19, 30, 0) 68%),
+        radial-gradient(circle at 78% 22%, rgba(24, 162, 214, 0.18), transparent 44%),
+        radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.09), transparent 45%),
+        linear-gradient(145deg, rgba(19, 30, 45, 0.92) 0%, rgba(11, 19, 30, 0.98) 100%),
         linear-gradient(to right, rgba(24, 162, 214, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(24, 162, 214, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
 
     /* Typography Helpers */
@@ -657,8 +661,15 @@
       gap: 12px;
       padding: 14px 15px;
       border-radius: var(--radius-lg);
-      background: rgba(17, 27, 41, 0.78);
+      background: rgba(17, 27, 41, 0.88);
       border: 1px solid var(--border-subtle);
+      transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .trust-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(24, 162, 214, 0.45);
+      box-shadow: 0 12px 24px -14px rgba(24, 162, 214, 0.24);
     }
 
     .trust-icon {
@@ -709,32 +720,40 @@
     /* Right-hand Academy Identity Card (Matches LCS Right Hero Card) */
     .identity-card {
       position: relative;
-      padding: 18px;
+      padding: 24px;
       border-radius: var(--radius-xl);
+      border-color: rgba(148, 163, 184, 0.34);
+      box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .identity-card {
+        padding: 28px;
+      }
     }
 
     .identity-card::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 14%;
-      right: 14%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #38BDF8 35%, #E2E8F0 50%, #18A2D6 65%, transparent);
-      opacity: 0.9;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #CBD5E1 0%, #18A2D6 50%, #CBD5E1 100%);
+      opacity: 1;
+      z-index: 2;
     }
 
     .identity-canvas-stage {
       position: relative;
-      min-height: 310px;
+      min-height: 318px;
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 26px 20px 24px;
       overflow: hidden;
     }
 
@@ -747,37 +766,299 @@
       z-index: 0;
     }
 
+    .matrix-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 44%, rgba(11, 19, 30, 0.72) 0%, rgba(11, 19, 30, 0.34) 56%, rgba(11, 19, 30, 0.06) 100%);
+    }
+
     .identity-centerpiece {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
 
-    .hero-lockup-wrap {
+    /* 3D Rotating Shield + Diagonal Cyan Arrow Surge + Rim Aura (Matches LCS Hero Emblem) */
+    .hero-shield-perspective {
       position: relative;
-      z-index: 1;
-      width: min(100%, 300px);
-      margin: 0 auto;
+      width: 156px;
+      height: 158px;
+      perspective: 720px;
+      perspective-origin: 50% 46%;
+      flex-shrink: 0;
     }
 
-    .hero-lockup-wrap::before {
+    @media (min-width: 640px) {
+      .hero-shield-perspective {
+        width: 172px;
+        height: 174px;
+      }
+    }
+
+    .hero-shield-perspective::before {
       content: "";
       position: absolute;
-      inset: 6% 4% 4%;
-      z-index: -1;
+      inset: -14%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 162, 214, 0.24) 0%, rgba(56, 189, 248, 0.08) 46%, transparent 72%);
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 42%, rgba(11, 19, 30, 0.94) 0%, rgba(11, 19, 30, 0.72) 58%, rgba(11, 19, 30, 0) 78%);
+      z-index: 0;
     }
 
-    .hero-lockup {
+    .hero-shield-rotor {
       position: relative;
       width: 100%;
-      height: auto;
+      height: 100%;
+      z-index: 1;
+      transform-style: preserve-3d;
+      animation: hero-shield-spin 7s linear infinite;
+    }
+
+    .hero-emblem-img {
       display: block;
-      filter: drop-shadow(0 12px 26px rgba(2, 6, 23, 0.65));
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.72));
+    }
+
+    .hero-shield-surge {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      --surge-duration: 7s;
+      --surge-delay: -2.66s;
+    }
+
+    .hero-shield-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><path d='M78 8L16 30V74C16 112 41 142 78 152C115 142 140 112 140 74V30L78 8Z' fill='none' stroke='white' stroke-width='22' stroke-opacity='0.55' stroke-linejoin='round'/><path d='M78 8L16 30V74C16 112 41 142 78 152C115 142 140 112 140 74V30L78 8Z' fill='none' stroke='white' stroke-width='8' stroke-linejoin='round'/></svg>");
+      mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><path d='M78 8L16 30V74C16 112 41 142 78 152C115 142 140 112 140 74V30L78 8Z' fill='none' stroke='white' stroke-width='22' stroke-opacity='0.55' stroke-linejoin='round'/><path d='M78 8L16 30V74C16 112 41 142 78 152C115 142 140 112 140 74V30L78 8Z' fill='none' stroke='white' stroke-width='8' stroke-linejoin='round'/></svg>");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+
+    .hero-shield-aura-glow {
+      position: absolute;
+      left: 91%;
+      top: 13%;
+      width: 240%;
+      height: 240%;
+      border-radius: 50%;
+      transform-origin: center center;
+      background: radial-gradient(circle,
+        rgba(165, 243, 252, 0.98) 0%,
+        rgba(34, 211, 238, 0.95) 20%,
+        rgba(14, 165, 233, 0.88) 46%,
+        rgba(2, 132, 199, 0.72) 70%,
+        rgba(8, 145, 178, 0.35) 88%,
+        rgba(8, 145, 178, 0) 100%);
+      filter: saturate(1.35) brightness(1.12);
+      mix-blend-mode: screen;
+      animation: hero-aura-spread var(--surge-duration) linear var(--surge-delay) infinite;
+    }
+
+    .hero-shield-surge-clip {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><path d='M22 132L142 22' fill='none' stroke='white' stroke-width='15' stroke-linecap='round' stroke-opacity='0.35'/><path d='M22 132L142 22' fill='none' stroke='white' stroke-width='9.5' stroke-linecap='round'/><path d='M121 21L153 16L146 47L137 33L121 21Z' fill='white'/></svg>");
+      mask-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><path d='M22 132L142 22' fill='none' stroke='white' stroke-width='15' stroke-linecap='round' stroke-opacity='0.35'/><path d='M22 132L142 22' fill='none' stroke='white' stroke-width='9.5' stroke-linecap='round'/><path d='M121 21L153 16L146 47L137 33L121 21Z' fill='white'/></svg>");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
+
+    .hero-shield-surge-mover {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      animation: hero-surge-travel var(--surge-duration) linear var(--surge-delay) infinite;
+      mix-blend-mode: screen;
+    }
+
+    .hero-shield-surge-blob {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 36%;
+      height: 46%;
+      transform-origin: 100% 50%;
+      transform: translate(-100%, -50%) rotate(-42deg);
+      border-radius: 999px;
+      background: linear-gradient(90deg,
+        rgba(8, 145, 178, 0) 0%,
+        rgba(14, 165, 233, 0.35) 20%,
+        rgba(34, 211, 238, 0.9) 46%,
+        rgba(165, 243, 252, 1) 68%,
+        rgba(255, 255, 255, 1) 84%,
+        rgba(255, 255, 255, 1) 100%);
+    }
+
+    .hero-shield-surge-blob::after {
+      content: "";
+      position: absolute;
+      left: 48%;
+      right: 0;
+      top: 40%;
+      height: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(224, 251, 255, 0), #ffffff 55%);
+    }
+
+    .hero-shield-surge-head {
+      z-index: 3;
+    }
+
+    .hero-shield-surge-glow {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 15%;
+      height: 15%;
+      border-radius: 50%;
+      transform: translate(-42%, -50%);
+      background: radial-gradient(circle,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(165, 243, 252, 0.82) 30%,
+        rgba(56, 189, 248, 0.38) 58%,
+        rgba(14, 165, 233, 0) 76%);
+    }
+
+    .hero-shield-surge-flash,
+    .hero-shield-surge-bloom {
+      position: absolute;
+      left: 88%;
+      top: 17%;
+      width: 30%;
+      height: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(224, 251, 255, 0.92) 22%,
+        rgba(103, 232, 249, 0.72) 46%,
+        rgba(56, 189, 248, 0.28) 68%,
+        rgba(14, 165, 233, 0) 78%);
+      opacity: 0;
+      mix-blend-mode: screen;
+      animation: hero-surge-flash var(--surge-duration) linear var(--surge-delay) infinite;
+    }
+
+    .hero-shield-surge-bloom {
+      width: 44%;
+      height: 44%;
+      left: 90%;
+      top: 15%;
+      background: radial-gradient(circle,
+        rgba(186, 245, 255, 0.85) 0%,
+        rgba(56, 189, 248, 0.4) 36%,
+        rgba(14, 165, 233, 0) 68%);
+    }
+
+    @keyframes hero-shield-spin {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    @keyframes hero-surge-travel {
+      0% { transform: translate(18%, 81%); opacity: 0; }
+      3% { transform: translate(23%, 76.5%); opacity: 1; }
+      8% { transform: translate(33%, 67.5%); opacity: 1; }
+      14% { transform: translate(47%, 54.5%); opacity: 1; }
+      19% { transform: translate(63%, 40%); opacity: 1; }
+      23% { transform: translate(80%, 24.5%); opacity: 1; }
+      26% { transform: translate(93%, 13%); opacity: 1; }
+      30% { transform: translate(93%, 13%); opacity: 0; }
+      100% { transform: translate(18%, 81%); opacity: 0; }
+    }
+
+    @keyframes hero-surge-flash {
+      0%, 23% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      26.5% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.9); }
+      31% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    }
+
+    @keyframes hero-aura-spread {
+      0%, 25% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+      29% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.38); }
+      35% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      41% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      47% { opacity: 0; transform: translate(-50%, -50%) scale(0.12); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+    }
+
+    /* Crisp Live HTML Brand Typography Lockup */
+    .hero-brand-lockup {
+      margin-top: 10px;
+      user-select: none;
+      text-align: center;
+    }
+
+    .hero-brand-legacy {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: #FFFFFF;
+      text-shadow: 0 4px 16px rgba(2, 6, 23, 0.75);
+    }
+
+    .hero-brand-sub {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+    }
+
+    .hero-brand-motto {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-shield-rotor,
+      .hero-shield-surge-mover,
+      .hero-shield-surge-flash,
+      .hero-shield-surge-bloom,
+      .hero-shield-aura-glow {
+        animation: none;
+      }
+
+      .hero-shield-rotor {
+        transform: none;
+      }
+
+      .hero-shield-surge {
+        display: none;
+      }
     }
 
     /* 3 Stacked Key-Value Spec Rows (Exact LCS FOUNDER / BACKGROUND / COMMUNICATION rows) */
@@ -2708,10 +2989,18 @@
          ====================================================================== -->
     <section class="hero-section bg-cyber-matrix">
       <svg class="hero-circuit-bg" viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M0 160 H320 L380 100 H860" stroke="#18A2D6" stroke-opacity="0.16" stroke-width="1" />
-        <circle cx="380" cy="100" r="3" fill="#38BDF8" fill-opacity="0.35" />
-        <path d="M1440 520 H1080 L1020 580 H560" stroke="#18A2D6" stroke-opacity="0.12" stroke-width="1" />
-        <circle cx="1020" cy="580" r="3" fill="#38BDF8" fill-opacity="0.28" />
+        <defs>
+          <linearGradient id="traceGradCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#18A2D6" stop-opacity="0" />
+            <stop offset="50%" stop-color="#18A2D6" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 140 H250 L310 80 H640" stroke="url(#traceGradCyan)" stroke-width="1.2" fill="none" />
+        <circle cx="310" cy="80" r="3" fill="#18A2D6" />
+        <path d="M1440 460 H1080 L1010 390 H690" stroke="url(#traceGradCyan)" stroke-width="1.2" fill="none" />
+        <circle cx="1010" cy="390" r="3" fill="#CBD5E1" />
+        <path d="M100 540 H360 L430 470 H640" stroke="url(#traceGradCyan)" stroke-width="1.2" fill="none" />
       </svg>
 
       <div class="container hero-grid">
@@ -2755,13 +3044,19 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#sessions" class="btn btn-primary">
-              <span>Explore Sessions &amp; Pricing</span>
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            <a href="#contact" class="btn btn-primary">
+              <span>Book a 1-on-1 Session</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-            <a href="#focus-check" class="btn btn-secondary">Find Your Starting Point</a>
+            <a href="#sessions" class="btn btn-secondary">
+              <span>Explore Sessions &amp; Pricing</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </a>
           </div>
 
           <!-- 3 Bordered Trust Stat Cards (Exact LCS Motif) -->
@@ -2814,9 +3109,39 @@
         <div class="cyber-panel cyber-panel-xl identity-card">
           <div class="identity-canvas-stage official-logo-stage" id="canvas-container">
             <canvas id="academy-canvas" aria-hidden="true"></canvas>
+            <div class="matrix-vignette" aria-hidden="true"></div>
             <div class="identity-centerpiece">
-              <div class="hero-lockup-wrap">
-                <img class="hero-lockup" src="assets/lba-lockup.png" width="1018" height="1100" alt="Legacy Bowling Academy. Elevating your game. Defining your legacy." />
+              <div class="hero-shield-perspective">
+                <div class="hero-shield-rotor">
+                  <img
+                    class="hero-emblem-img"
+                    src="assets/lba-emblem.png"
+                    width="629"
+                    height="640"
+                    alt="Legacy Bowling Academy Official Shield Emblem"
+                  />
+                  <div class="hero-shield-surge" aria-hidden="true">
+                    <div class="hero-shield-aura">
+                      <div class="hero-shield-aura-glow"></div>
+                    </div>
+                    <div class="hero-shield-surge-clip">
+                      <div class="hero-shield-surge-mover">
+                        <div class="hero-shield-surge-blob"></div>
+                      </div>
+                      <div class="hero-shield-surge-flash"></div>
+                    </div>
+                    <div class="hero-shield-surge-mover hero-shield-surge-head">
+                      <div class="hero-shield-surge-glow"></div>
+                    </div>
+                    <div class="hero-shield-surge-bloom"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-brand-lockup">
+                <span class="hero-brand-legacy">LEGACY</span>
+                <span class="hero-brand-sub">BOWLING ACADEMY</span>
+                <span class="hero-brand-motto">ELEVATING YOUR GAME. DEFINING YOUR LEGACY.</span>
               </div>
             </div>
           </div>
@@ -3783,31 +4108,229 @@
       }
 
       /* ----------------------------------------------------------------------
-         2. ANIMATED LANE-PERSPECTIVE TELEMETRY CANVAS (HERO IDENTITY STAGE)
+         2. KINETIC BOWLING LANE TELEMETRY & HOOK-ARC CANVAS (HERO IDENTITY STAGE)
          ---------------------------------------------------------------------- */
       const canvas = document.getElementById('academy-canvas');
       const canvasContainer = document.getElementById('canvas-container');
 
       if (canvas && canvasContainer) {
         const ctx = canvas.getContext('2d');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let width = 0;
         let height = 0;
         let particles = [];
         let animStarted = false;
+        let rafId = 0;
+        let cycleStart = 0;
+        const CYCLE_MS = 3400;
 
         function initParticles() {
           particles = [];
-          const count = Math.max(18, Math.floor((width * height) / 9000));
+          const count = Math.max(22, Math.floor((width * height) / 7200));
           for (let i = 0; i < count; i++) {
             particles.push({
               x: Math.random() * width,
               y: Math.random() * height,
-              r: Math.random() * 1.7 + 0.7,
-              vx: (Math.random() - 0.5) * 0.2,
-              vy: -Math.random() * 0.28 - 0.06,
-              cyan: Math.random() > 0.4,
-              alpha: Math.random() * 0.4 + 0.16
+              r: Math.random() * 1.6 + 0.65,
+              vx: (Math.random() - 0.5) * 0.18,
+              vy: -Math.random() * 0.3 - 0.07,
+              cyan: Math.random() > 0.35,
+              alpha: Math.random() * 0.42 + 0.15
             });
+          }
+        }
+
+        function cubicBezierPoint(p0, p1, p2, p3, t) {
+          const u = 1 - t;
+          const tt = t * t;
+          const uu = u * u;
+          const uuu = uu * u;
+          const ttt = tt * t;
+          return {
+            x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+            y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+          };
+        }
+
+        function getShotCurve(isRightHand) {
+          const dir = isRightHand ? 1 : -1;
+          const deckY = height * 0.14;
+          const foulY = height * 0.96;
+          return {
+            p0: { x: width * (0.5 + dir * 0.12), y: foulY },
+            p1: { x: width * (0.5 + dir * 0.27), y: height * 0.66 },
+            p2: { x: width * (0.5 + dir * 0.31), y: height * 0.36 },
+            p3: { x: width * (0.5 + dir * 0.025), y: deckY + 12 }
+          };
+        }
+
+        function drawLanePerspective(ballPt, impactStrength) {
+          const vanishX = width * 0.5;
+          const vanishY = height * 0.14;
+          const foulY = height * 0.95;
+
+          const perspectiveX = (normX, y) => {
+            const bottomX = width * (0.04 + normX * 0.92);
+            const t = Math.max(0, Math.min(1, (y - vanishY) / Math.max(1, height - vanishY)));
+            return vanishX + (bottomX - vanishX) * (0.24 + 0.76 * t);
+          };
+
+          // 39-board perspective lines (every 3 boards + emphasized outer channel rails)
+          ctx.lineWidth = 1;
+          for (let b = 0; b <= 39; b += 3) {
+            const norm = b / 39;
+            const isRail = b === 0 || b === 39;
+            ctx.strokeStyle = isRail ? 'rgba(56, 189, 248, 0.24)' : 'rgba(24, 162, 214, 0.11)';
+            ctx.beginPath();
+            ctx.moveTo(perspectiveX(norm, height), height);
+            ctx.lineTo(perspectiveX(norm, vanishY), vanishY);
+            ctx.stroke();
+          }
+
+          // Subtle foul line glow bar
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(perspectiveX(0, foulY), foulY);
+          ctx.lineTo(perspectiveX(1, foulY), foulY);
+          ctx.stroke();
+
+          // 7 rangefinder targeting arrows at the 15-ft mark (light up as ball approaches)
+          const arrowY = height * 0.72;
+          for (let j = -3; j <= 3; j++) {
+            const norm = 0.5 + j * 0.088;
+            const ax = perspectiveX(norm, arrowY);
+            let boost = 0;
+            if (ballPt) {
+              const dist = Math.hypot(ballPt.x - ax, ballPt.y - arrowY);
+              boost = Math.max(0, 1 - dist / 46);
+            }
+            ctx.fillStyle = `rgba(56, 189, 248, ${(0.22 + boost * 0.65).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(ax, arrowY - 5.5);
+            ctx.lineTo(ax - 3.6, arrowY + 3.8);
+            ctx.lineTo(ax + 3.6, arrowY + 3.8);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Subtle 10-pin diamond constellation on the pin deck
+          const pinRows = [
+            [0],
+            [-0.5, 0.5],
+            [-1, 0, 1],
+            [-1.5, -0.5, 0.5, 1.5]
+          ];
+          const pinBaseAlpha = 0.24 + impactStrength * 0.55;
+          for (let r = 0; r < pinRows.length; r++) {
+            const py = vanishY - r * 7 + 16;
+            for (const offset of pinRows[r]) {
+              const px = vanishX + offset * 13;
+              ctx.beginPath();
+              ctx.arc(px, py, 1.9 + impactStrength * 0.6, 0, Math.PI * 2);
+              ctx.fillStyle = impactStrength > 0.25
+                ? `rgba(165, 243, 252, ${pinBaseAlpha.toFixed(3)})`
+                : `rgba(203, 213, 225, ${pinBaseAlpha.toFixed(3)})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        function drawShotTelemetry(curve, progress, isStatic) {
+          // Dotted ideal skid-hook-roll guide curve
+          ctx.save();
+          ctx.setLineDash([4, 6]);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(curve.p0.x, curve.p0.y);
+          ctx.bezierCurveTo(curve.p1.x, curve.p1.y, curve.p2.x, curve.p2.y, curve.p3.x, curve.p3.y);
+          ctx.stroke();
+          ctx.restore();
+
+          if (isStatic) return;
+
+          // Active ball travel phase (0..0.72) followed by pocket impact bloom (0.72..1.0)
+          const travelT = Math.min(1, progress / 0.72);
+          const trailSpan = 0.28;
+          const startT = Math.max(0, travelT - trailSpan);
+          const steps = 22;
+
+          if (progress < 0.86) {
+            const fadeOut = progress > 0.72 ? 1 - (progress - 0.72) / 0.14 : 1;
+            for (let s = 0; s < steps; s++) {
+              const t0 = startT + ((travelT - startT) * s) / steps;
+              const t1 = startT + ((travelT - startT) * (s + 1)) / steps;
+              const a0 = cubicBezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, t0);
+              const a1 = cubicBezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, t1);
+              const ratio = (s + 1) / steps;
+              ctx.strokeStyle = `rgba(34, 211, 238, ${(ratio * 0.68 * fadeOut).toFixed(3)})`;
+              ctx.lineWidth = 1.2 + ratio * 2.8;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(a0.x, a0.y);
+              ctx.lineTo(a1.x, a1.y);
+              ctx.stroke();
+            }
+
+            if (progress <= 0.76) {
+              const head = cubicBezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, travelT);
+              const glow = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 14);
+              glow.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * fadeOut).toFixed(3)})`);
+              glow.addColorStop(0.35, `rgba(56, 189, 248, ${(0.75 * fadeOut).toFixed(3)})`);
+              glow.addColorStop(1, 'rgba(24, 162, 214, 0)');
+              ctx.fillStyle = glow;
+              ctx.beginPath();
+              ctx.arc(head.x, head.y, 14, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (progress >= 0.7) {
+            const imp = (progress - 0.7) / 0.3;
+            const radius = 6 + imp * 34;
+            const alpha = Math.max(0, (1 - imp) * 0.75);
+            ctx.strokeStyle = `rgba(103, 232, 249, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 2 * (1 - imp * 0.5);
+            ctx.beginPath();
+            ctx.arc(curve.p3.x, curve.p3.y, radius, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        function drawFrame(now, isStatic) {
+          ctx.clearRect(0, 0, width, height);
+          if (!cycleStart) cycleStart = now || 0;
+          const elapsed = Math.max(0, (now || 0) - cycleStart);
+          const shotIndex = Math.floor(elapsed / CYCLE_MS);
+          const progress = isStatic ? 0 : (elapsed % CYCLE_MS) / CYCLE_MS;
+          const curve = getShotCurve(shotIndex % 2 === 0);
+          const ballPt = (!isStatic && progress <= 0.72)
+            ? cubicBezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, Math.min(1, progress / 0.72))
+            : null;
+          const impactStrength = (!isStatic && progress >= 0.7) ? Math.sin(Math.min(1, (progress - 0.7) / 0.3) * Math.PI) : 0;
+
+          drawLanePerspective(ballPt, impactStrength);
+          drawShotTelemetry(curve, progress, isStatic);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!isStatic) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.y < -8) {
+                p.y = height + 8;
+                p.x = Math.random() * width;
+              }
+              if (p.x < -8) p.x = width + 8;
+              if (p.x > width + 8) p.x = -8;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.cyan
+              ? `rgba(56, 189, 248, ${p.alpha})`
+              : `rgba(226, 232, 240, ${p.alpha * 0.6})`;
+            ctx.fill();
           }
         }
 
@@ -3816,82 +4339,46 @@
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
           width = rect.width;
           height = rect.height;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           initParticles();
+          if (prefersReducedMotion) drawFrame(0, true);
         }
 
-        function drawLanePerspective() {
-          const vanishX = width * 0.5;
-          const vanishY = height * 0.05;
-          ctx.strokeStyle = 'rgba(24, 162, 214, 0.12)';
-          ctx.lineWidth = 1;
-
-          const boardCount = 10;
-          for (let i = 0; i <= boardCount; i++) {
-            const t = i / boardCount;
-            const bottomX = width * (0.04 + t * 0.92);
-            const topX = vanishX + (bottomX - vanishX) * 0.32;
-            ctx.beginPath();
-            ctx.moveTo(bottomX, height);
-            ctx.lineTo(topX, vanishY);
-            ctx.stroke();
+        function animateCanvas(now) {
+          if (document.hidden) {
+            animStarted = false;
+            return;
           }
-
-          const arrowY = height * 0.78;
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-          for (let j = -3; j <= 3; j++) {
-            const ax = width * 0.5 + j * (width * 0.095);
-            ctx.beginPath();
-            ctx.moveTo(ax, arrowY - 4.2);
-            ctx.lineTo(ax - 3, arrowY + 3.2);
-            ctx.lineTo(ax + 3, arrowY + 3.2);
-            ctx.closePath();
-            ctx.fill();
-          }
+          drawFrame(now, false);
+          rafId = window.requestAnimationFrame(animateCanvas);
         }
 
-        function animateCanvas() {
-          ctx.clearRect(0, 0, width, height);
-          drawLanePerspective();
-
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.y < -8) {
-              p.y = height + 8;
-              p.x = Math.random() * width;
-            }
-            if (p.x < -8) p.x = width + 8;
-            if (p.x > width + 8) p.x = -8;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.cyan
-              ? `rgba(56, 189, 248, ${p.alpha})`
-              : `rgba(226, 232, 240, ${p.alpha * 0.6})`;
-            ctx.fill();
+        function startCanvas() {
+          resizeCanvas();
+          if (prefersReducedMotion) {
+            drawFrame(0, true);
+            return;
           }
-
-          window.requestAnimationFrame(animateCanvas);
+          if (!animStarted && !document.hidden) {
+            animStarted = true;
+            rafId = window.requestAnimationFrame(animateCanvas);
+          }
         }
 
         window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('load', () => {
-          resizeCanvas();
-          if (!animStarted) {
+        window.addEventListener('load', startCanvas);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            animStarted = false;
+            if (rafId) window.cancelAnimationFrame(rafId);
+          } else if (!prefersReducedMotion && !animStarted) {
             animStarted = true;
-            animateCanvas();
+            rafId = window.requestAnimationFrame(animateCanvas);
           }
         });
-        resizeCanvas();
-        if (!animStarted) {
-          animStarted = true;
-          animateCanvas();
-        }
+        startCanvas();
       }
 
       /* ----------------------------------------------------------------------
