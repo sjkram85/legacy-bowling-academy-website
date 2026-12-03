@@ -33,7 +33,7 @@ While `ACADEMY_ENDPOINT` is blank, Book a lesson and Send an inquiry prepare a p
 
 While `PAYMENT_LINK` is blank, the Pay section shows a "Book a time first" fallback and does not link out. When it is an https URL, `#pay-live` displays the Venmo Business button that opens `PAYMENT_LINK` in a new tab. This site never collects card numbers.
 
-Do not add prices that are not already published in the Sessions section. Private lessons on the page today are $60 or $75 a session, plus lane lineage paid at Forest Hill Lanes. Clinic, camp, and youth-program prices are not published.
+Do not add prices that are not already published in the Sessions section. Private lessons on the page today are $100 a session, with lane lineage at Forest Hill Lanes included. Clinic, camp, and youth-program prices are not published.
 
 ## What the form sends
 
@@ -61,7 +61,7 @@ Every request uses these fields:
 All visible public placeholder banners have been removed from `index.html`. Update these items in `index.html` when ready:
 
 1. `ACADEMY_ENDPOINT` — paste the Google Apps Script `/exec` URL at the top of `<script>` to enable direct form submission instead of the email-prep flow.
-2. `#clinics` and `#youth` — replace the interest-list copy with real dates, times, age ranges, group sizes, and pricing once scheduled (do not reuse the $60 or $75 private-lesson rate for group programs).
+2. `#clinics` and `#youth` — replace the interest-list copy with real dates, times, age ranges, group sizes, and pricing once scheduled (do not reuse the $100 private-lesson rate for group programs).
 3. `#testimonials` — currently commented out in `index.html`; uncomment and populate once 2–3 real bowler stories are ready to publish.
 4. `#pay` / `PAYMENT_LINK` — update when additional payment options beyond Venmo Business (`@LegacyBrands`) are ready.
 
