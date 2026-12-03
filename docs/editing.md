@@ -10,7 +10,7 @@ Open `index.html` and find the academy desk config at the top of the page script
 
 ```js
 const ACADEMY_ENDPOINT = 'https://legacy-control-center-api.legacycomputing.workers.dev/api/public/academy';
-const PAYMENT_LINK = 'https://venmo.com/u/LegacyBrands';
+const PAYMENT_LINK = '';
 const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596557673263';
 const YOUTUBE_URL = 'https://www.youtube.com/@LegacyBowlingAcademy';
 ```
@@ -27,11 +27,9 @@ The form sends a JSON `POST` request with real CORS and shows a verified confirm
 
 While `ACADEMY_ENDPOINT` is blank, Book a lesson and Send an inquiry prepare a pre-filled email to info@legacybowlingacademy.com. The visitor has to send it.
 
-### Payment link
+### Invoicing & accepted payments
 
-`PAYMENT_LINK` currently points to the Venmo Business account `@LegacyBrands` (`https://venmo.com/u/LegacyBrands`), which operates under Legacy Computing Services, LLC. Legacy Bowling Academy is a DBA of that company and does not have its own bank account or merchant account. Venmo Business is currently the sole accepted payment method until additional payment options are set up.
-
-While `PAYMENT_LINK` is blank, the Pay section shows a "Book a time first" fallback and does not link out. When it is an https URL, `#pay-live` displays the Venmo Business button that opens `PAYMENT_LINK` in a new tab. This site never collects card numbers.
+Invoices are sent out via the **Timeless Centurion** desk under **Legacy Computing Services, LLC** once a session time is confirmed at Forest Hill Lanes. Legacy Bowling Academy is a DBA of that company and does not have its own bank account or merchant account. Accepted payment methods are **cash**, **PayPal**, and **Venmo (`@LegacyBrands`)**. This site never collects or stores card numbers.
 
 Do not add prices that are not already published in the Sessions section. Private lessons on the page today are $100 a session, with lane lineage at Forest Hill Lanes included. Clinic, camp, and youth-program prices are not published.
 
@@ -63,7 +61,7 @@ All visible public placeholder banners have been removed from `index.html`. Upda
 1. `ACADEMY_ENDPOINT` — paste the Google Apps Script `/exec` URL at the top of `<script>` to enable direct form submission instead of the email-prep flow.
 2. `#clinics` and `#youth` — replace the interest-list copy with real dates, times, age ranges, group sizes, and pricing once scheduled (do not reuse the $100 private-lesson rate for group programs).
 3. `#testimonials` — currently commented out in `index.html`; uncomment and populate once 2–3 real bowler stories are ready to publish.
-4. `#pay` / `PAYMENT_LINK` — update when additional payment options beyond Venmo Business (`@LegacyBrands`) are ready.
+4. `#pay` — currently directs visitors to book first, after which an invoice is sent from the Timeless Centurion desk (accepting cash, PayPal, and Venmo `@LegacyBrands`).
 
 ## Adding coaches as the roster expands
 
