@@ -1915,6 +1915,66 @@
       border-top: 1px solid var(--border-slate);
     }
 
+    .observer-quote-card {
+      margin: 26px 0 0;
+      padding: 26px 28px;
+      position: relative;
+      border-left: 3px solid var(--accent-cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .observer-quote-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .observer-quote-card blockquote {
+      margin: 0;
+      font-size: clamp(1.04rem, 1.8vw, 1.2rem);
+      line-height: 1.65;
+      color: var(--text-white);
+      font-weight: 500;
+    }
+
+    .observer-quote-attrib {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-slate);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .observer-quote-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(24, 162, 214, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-sky);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .observer-quote-attrib strong {
+      color: var(--text-white);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
     .coach-role-tag {
       display: inline-block;
       font-family: var(--font-mono);
@@ -4408,6 +4468,21 @@
             </div>
           </article>
         </div>
+
+        <!-- Featured On-Lane Observer Feedback -->
+        <figure class="cyber-panel observer-quote-card">
+          <div class="observer-quote-eyebrow">FROM THE LANES &middot; ON-LANE OBSERVER</div>
+          <blockquote>
+            &ldquo;Watching a 1-on-1 session up close, I was genuinely impressed by the level of connection&mdash;understanding both her physical game and her mental game with a depth you rarely see, even from longtime coaches.&rdquo;
+          </blockquote>
+          <figcaption class="observer-quote-attrib">
+            <span class="observer-quote-monogram" aria-hidden="true">DH</span>
+            <div>
+              <strong>DH</strong>
+              <span>Longtime Bowler &middot; Observed 1-on-1 Session at Forest Hill Lanes</span>
+            </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
