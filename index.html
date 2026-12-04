@@ -1809,44 +1809,116 @@
     /* =========================================================================
        6. SECTION // INTERACTIVE FOCUS FINDER (Matches LCS #upgrade-check)
        ========================================================================= */
-    .diagnostic-shell {
-      margin-top: 34px;
+    .quiz-shell {
+      margin-top: 32px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
-    .diag-row-label {
+    @media (min-width: 640px) {
+      .quiz-shell {
+        padding: 32px 34px;
+      }
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+
+    .quiz-step-label {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-cyan);
-      margin-bottom: 12px;
     }
 
-    .diag-options-grid {
+    .quiz-breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-progress-track {
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(51, 65, 85, 0.55);
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+      transition: width 260ms ease;
+    }
+
+    @keyframes quizFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-stage {
+      animation: quizFadeIn 220ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quiz-stage {
+        animation: none;
+      }
+      .quiz-progress-fill {
+        transition: none;
+      }
+    }
+
+    .quiz-question-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.62rem);
+      font-weight: 700;
+      color: var(--text-white);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .quiz-question-sub {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 660px;
+    }
+
+    .quiz-options-grid {
+      margin-top: 22px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
     @media (min-width: 640px) {
-      .diag-options-grid {
+      .quiz-options-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (min-width: 1024px) {
-      .diag-options-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .diag-option-btn {
+    .quiz-option-btn {
       text-align: left;
-      padding: 20px;
+      padding: 20px 22px;
       border-radius: var(--radius-lg);
       background: rgba(15, 23, 42, 0.78);
       border: 2px solid var(--border-slate);
@@ -1854,58 +1926,103 @@
       cursor: pointer;
       transition: all var(--transition-fast);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .diag-option-btn:hover {
-      border-color: rgba(56, 189, 248, 0.45);
+    .quiz-option-btn:hover {
+      border-color: rgba(56, 189, 248, 0.55);
       background: var(--bg-elevated);
+      transform: translateY(-2px);
     }
 
-    /* Exact LCS Active Scenario Card Glow */
-    .diag-option-btn.selected {
-      background: linear-gradient(155deg, rgba(24, 37, 56, 0.95), rgba(13, 22, 34, 0.98));
+    .quiz-option-btn.selected {
+      background: linear-gradient(155deg, rgba(24, 37, 56, 0.96), rgba(13, 22, 34, 0.98));
       border-color: var(--accent-cyan);
       box-shadow: var(--shadow-cyber-cyan);
     }
 
-    .diag-opt-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-dim);
+    .quiz-opt-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .diag-option-btn.selected .diag-opt-tag {
+    .quiz-opt-arrow {
+      font-size: 1.1rem;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform var(--transition-fast), color var(--transition-fast);
+    }
+
+    .quiz-option-btn:hover .quiz-opt-arrow,
+    .quiz-option-btn.selected .quiz-opt-arrow {
       color: var(--accent-cyan);
+      transform: translateX(3px);
+    }
+
+    .quiz-footer-bar {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quiz-back-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .quiz-back-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-white);
+      background: rgba(24, 162, 214, 0.1);
+    }
+
+    .quiz-skip-link {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: auto;
+      transition: color var(--transition-fast);
+    }
+
+    .quiz-skip-link:hover {
+      color: var(--accent-sky);
     }
 
     .diag-opt-title {
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-white);
       line-height: 1.3;
     }
 
     .diag-opt-desc {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
-    /* Exact LCS Honest Recommendation Horizontal Result Box */
     .diag-result-card {
-      padding: 26px 28px;
-      border-radius: var(--radius-lg);
-      background: rgba(11, 19, 30, 0.92);
-      border: 1px solid var(--border-subtle);
+      padding: 4px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
       align-items: flex-start;
       justify-content: space-between;
     }
@@ -1920,6 +2037,7 @@
 
     .diag-result-body {
       flex: 1;
+      width: 100%;
     }
 
     .diag-rec-badge {
@@ -1932,8 +2050,8 @@
     }
 
     .diag-rec-title {
-      margin-top: 8px;
-      font-size: 1.22rem;
+      margin-top: 10px;
+      font-size: 1.32rem;
       font-weight: 700;
       color: var(--text-white);
     }
@@ -1947,7 +2065,7 @@
     }
 
     .diag-rec-meta {
-      margin-top: 12px;
+      margin-top: 14px;
       font-family: var(--font-mono);
       font-size: 0.76rem;
       color: var(--text-muted);
@@ -1958,29 +2076,39 @@
       color: var(--text-primary);
     }
 
-    .diag-option-btn.compact {
-      padding: 16px 18px;
-    }
-
     .diag-rec-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    .diag-chip {
+    .diag-chip-btn {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      gap: 6px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(24, 162, 214, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--accent-sky);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .diag-chip-btn:hover {
+      border-color: var(--accent-cyan-bright);
+      background: rgba(24, 162, 214, 0.22);
+      color: var(--text-white);
+    }
+
+    .diag-chip-edit {
+      opacity: 0.75;
+      font-size: 0.72rem;
     }
 
     .diag-gameplan-grid {
@@ -3463,148 +3591,67 @@
          ====================================================================== -->
     <section id="focus-check" class="section">
       <div class="container">
-        <div class="eyebrow">SELF-CHECK</div>
+        <div class="eyebrow">COACH'S QUICK QUIZ</div>
         <h2 class="section-heading">Find Your Starting Point</h2>
         <p class="section-lead">
-          Not sure which session fits best? Pick your profile, delivery style, average range, and primary goal below for a tailored first-session game plan.
+          Answer four quick questions&mdash;just like chatting on the concourse before a lesson&mdash;and we'll build a tailored first-session game plan.
         </p>
 
-        <div class="diagnostic-shell">
-          <div>
-            <div class="diag-row-label">Step 01 // Select Bowler Profile</div>
-            <div class="diag-options-grid" id="diag-profile-group" role="group" aria-label="Bowler Profile">
-              <button type="button" class="diag-option-btn selected" data-profile="youth" aria-pressed="true">
-                <span class="diag-opt-tag">PROFILE 01</span>
-                <span class="diag-opt-title">Youth / High School</span>
-                <span class="diag-opt-desc">Building clean fundamentals, spare confidence, and tournament composure.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-profile="adult" aria-pressed="false">
-                <span class="diag-opt-tag">PROFILE 02</span>
-                <span class="diag-opt-title">Adult League / Competitive</span>
-                <span class="diag-opt-desc">Breaking through scoring plateaus and reading weekly lane transition.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-profile="senior" aria-pressed="false">
-                <span class="diag-opt-tag">PROFILE 03</span>
-                <span class="diag-opt-title">Senior Bowler</span>
-                <span class="diag-opt-desc">Effortless leverage, physical comfort, and reliable spare execution.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-profile="questions" aria-pressed="false">
-                <span class="diag-opt-tag">PROFILE 04</span>
-                <span class="diag-opt-title">Getting Started / Q&amp;A</span>
-                <span class="diag-opt-desc">Plain-English answers on mechanics, hook, spares, or gear basics.</span>
-              </button>
+        <div class="cyber-panel cyber-panel-xl quiz-shell shadow-cyber-cyan" id="starting-point-quiz">
+          <div class="quiz-topbar">
+            <div class="quiz-step-label" id="quiz-step-label">QUESTION 1 OF 4</div>
+            <div class="quiz-breadcrumbs" id="quiz-breadcrumbs" aria-label="Selected answers"></div>
+          </div>
+
+          <div class="quiz-progress-track" role="progressbar" id="quiz-progress-bar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:25%;"></div>
+          </div>
+
+          <!-- Active Question Stage -->
+          <div class="quiz-stage" id="quiz-stage" aria-live="polite">
+            <h3 class="quiz-question-title" id="quiz-question-title">Who's stepping onto the approach?</h3>
+            <p class="quiz-question-sub" id="quiz-question-sub">
+              We tailor every session to the bowler in front of us&mdash;never a cookie-cutter template.
+            </p>
+            <div class="quiz-options-grid" id="quiz-options-grid" role="group" aria-labelledby="quiz-question-title"></div>
+            <div class="quiz-footer-bar">
+              <button type="button" id="quiz-back-btn" class="quiz-back-btn" hidden>&larr; Previous Question</button>
+              <a href="#contact" class="quiz-skip-link">Already know what you want? Skip to booking &rarr;</a>
             </div>
           </div>
 
-          <div>
-            <div class="diag-row-label">Step 02 // Delivery Style</div>
-            <div class="diag-options-grid" id="diag-style-group" role="group" aria-label="Delivery Style">
-              <button type="button" class="diag-option-btn compact selected" data-style="one-hand" aria-pressed="true">
-                <span class="diag-opt-tag">STYLE 01</span>
-                <span class="diag-opt-title">1-Handed (Thumb-In)</span>
-                <span class="diag-opt-desc">Traditional pendulum swing, clean thumb exit, and wrist leverage.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact" data-style="two-hand" aria-pressed="false">
-                <span class="diag-opt-tag">STYLE 02</span>
-                <span class="diag-opt-title">2-Handed</span>
-                <span class="diag-opt-desc">Two-handed footwork, spine tilt, rev-to-speed balance, and spare control.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact" data-style="no-thumb" aria-pressed="false">
-                <span class="diag-opt-tag">STYLE 03</span>
-                <span class="diag-opt-title">1-Handed (No-Thumb)</span>
-                <span class="diag-opt-desc">Cupped release control, approach balance, and consistent axis rotation.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact" data-style="figuring-out" aria-pressed="false">
-                <span class="diag-opt-tag">STYLE 04</span>
-                <span class="diag-opt-title">Still Finding My Style</span>
-                <span class="diag-opt-desc">Straight ball or exploring what feels natural and comfortable on the lanes.</span>
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div class="diag-row-label">Step 03 // Current Average Range</div>
-            <div class="diag-options-grid" id="diag-average-group" role="group" aria-label="Current Average Range">
-              <button type="button" class="diag-option-btn compact" data-average="under-140" aria-pressed="false">
-                <span class="diag-opt-tag">AVG 01</span>
-                <span class="diag-opt-title">Under 140 / Beginner</span>
-                <span class="diag-opt-desc">Building repeatable footwork, basic spare alignment, and lane comfort.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact selected" data-average="140-179" aria-pressed="true">
-                <span class="diag-opt-tag">AVG 02</span>
-                <span class="diag-opt-title">140 &ndash; 179 Average</span>
-                <span class="diag-opt-desc">Locking in timing, single-pin spare conversion, and steady pocket hits.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact" data-average="180-209" aria-pressed="false">
-                <span class="diag-opt-tag">AVG 03</span>
-                <span class="diag-opt-title">180 &ndash; 209 Average</span>
-                <span class="diag-opt-desc">Sharpening finer mechanics, reading transition, and closing clean games.</span>
-              </button>
-              <button type="button" class="diag-option-btn compact" data-average="210-plus" aria-pressed="false">
-                <span class="diag-opt-tag">AVG 04</span>
-                <span class="diag-opt-title">210+ / Tournament</span>
-                <span class="diag-opt-desc">Speed-to-rev tuning, transition play, mental composure, and bag-gap strategy.</span>
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div class="diag-row-label">Step 04 // Select Primary Goal</div>
-            <div class="diag-options-grid" id="diag-goal-group" role="group" aria-label="Primary Goal">
-              <button type="button" class="diag-option-btn selected" data-goal="mental" aria-pressed="true">
-                <span class="diag-opt-tag">GOAL 01</span>
-                <span class="diag-opt-title">Conquer the Mental Game</span>
-                <span class="diag-opt-desc">Pre-shot routines, focus cues, and bouncing back from tough breaks.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-goal="mechanics" aria-pressed="false">
-                <span class="diag-opt-tag">GOAL 02</span>
-                <span class="diag-opt-title">Learn the Finer Mechanics</span>
-                <span class="diag-opt-desc">Timing checkpoints, swing plane, leverage, and clean release.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-goal="spares" aria-pressed="false">
-                <span class="diag-opt-tag">GOAL 03</span>
-                <span class="diag-opt-title">Clean Up Spares</span>
-                <span class="diag-opt-desc">High-percentage single-pin systems and repeatable targeting.</span>
-              </button>
-              <button type="button" class="diag-option-btn" data-goal="arsenal" aria-pressed="false">
-                <span class="diag-opt-tag">GOAL 04</span>
-                <span class="diag-opt-title">Master Lane Play &amp; Arsenal</span>
-                <span class="diag-opt-desc">Ball reaction, surface adjustments, and fit notes for independent pro shops.</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Live Honest Recommendation Bar (Exact LCS Pattern) -->
-          <div class="diag-result-card" aria-live="polite">
-            <div class="diag-result-body">
-              <div class="diag-rec-badge" id="diag-rec-badge">HONEST RECOMMENDATION // MENTAL GAME &amp; LANE PLAY</div>
-              <div class="diag-rec-chips" id="diag-rec-chips"></div>
-              <h3 class="diag-rec-title" id="diag-rec-title">Pre-Shot Routine &amp; Mental Game Mastery</h3>
-              <p class="diag-rec-plan" id="diag-rec-plan">
-                Real mental toughness doesn't happen overnight&mdash;with persistence and focus, we'll establish a repeatable pre-shot routine, quiet distractions between frames, and give you a clear reset plan whenever the lanes get tricky.
-              </p>
-              <div class="diag-gameplan-grid">
-                <div class="diag-plan-box">
-                  <div class="diag-plan-box-title">FIRST-SESSION GAME PLAN</div>
-                  <ul class="diag-plan-list" id="diag-rec-focus-list"></ul>
+          <!-- Tailored First-Session Game Plan Result Reveal -->
+          <div class="quiz-stage" id="quiz-result" hidden aria-live="polite">
+            <div class="diag-result-card">
+              <div class="diag-result-body">
+                <div class="diag-rec-badge" id="diag-rec-badge">YOUR RECOMMENDED STARTING POINT</div>
+                <div class="diag-rec-chips" id="diag-rec-chips"></div>
+                <h3 class="diag-rec-title" id="diag-rec-title"></h3>
+                <p class="diag-rec-plan" id="diag-rec-plan"></p>
+                <div class="diag-gameplan-grid">
+                  <div class="diag-plan-box">
+                    <div class="diag-plan-box-title">FIRST-SESSION GAME PLAN</div>
+                    <ul class="diag-plan-list" id="diag-rec-focus-list"></ul>
+                  </div>
+                  <div class="diag-plan-box bring">
+                    <div class="diag-plan-box-title emerald">WHAT TO BRING</div>
+                    <ul class="diag-plan-list" id="diag-rec-bring-list"></ul>
+                  </div>
                 </div>
-                <div class="diag-plan-box bring">
-                  <div class="diag-plan-box-title emerald">WHAT TO BRING</div>
-                  <ul class="diag-plan-list" id="diag-rec-bring-list"></ul>
-                </div>
+                <div class="diag-rec-meta" id="diag-rec-meta"></div>
               </div>
-              <div class="diag-rec-meta" id="diag-rec-meta">
-                <strong>Estimated Scope:</strong> 60 minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer
+              <div class="diag-result-actions">
+                <button type="button" id="prefill-focus-btn" class="btn btn-primary">
+                  <span>Book With This Focus</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" id="view-rec-tab-btn" class="btn btn-secondary">
+                  See Session Details
+                </button>
+                <button type="button" id="quiz-retake-btn" class="btn btn-ghost-cyan">
+                  Retake Quiz
+                </button>
               </div>
-            </div>
-            <div class="diag-result-actions">
-              <button type="button" id="prefill-focus-btn" class="btn btn-primary">
-                <span>Book With This Focus</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
-              <button type="button" id="view-rec-tab-btn" class="btn btn-secondary">
-                See Session Details
-              </button>
             </div>
           </div>
         </div>
@@ -4706,18 +4753,70 @@
       renderSessionTab('mechanics');
 
       /* ----------------------------------------------------------------------
-         4. SECTION 04 // INTERACTIVE FOCUS FINDER
+         4. SECTION 04 // GUIDED STARTING POINT QUIZ
          ---------------------------------------------------------------------- */
-      let selectedProfile = 'youth';
-      let selectedStyle = 'one-hand';
-      let selectedAverage = '140-179';
-      let selectedGoal = 'mental';
+      const QUIZ_STEPS = [
+        {
+          key: 'profile',
+          title: "Who's stepping onto the approach?",
+          sub: 'We tailor every session to the bowler in front of us—never a cookie-cutter template.',
+          options: [
+            { value: 'youth', title: 'Youth / High School', desc: 'Building clean fundamentals, spare confidence, and tournament composure.' },
+            { value: 'adult', title: 'Adult League / Competitive', desc: 'Breaking through scoring plateaus and reading weekly lane transition.' },
+            { value: 'senior', title: 'Senior Bowler', desc: 'Effortless leverage, physical comfort, and reliable spare execution.' },
+            { value: 'questions', title: 'Getting Started / Q&A', desc: 'Plain-English answers on mechanics, hook, spares, or gear basics.' }
+          ]
+        },
+        {
+          key: 'style',
+          title: 'How do you deliver the ball?',
+          sub: 'Every delivery style has its own timing checkpoints, balance keys, and spare-shooting adjustments.',
+          options: [
+            { value: 'one-hand', title: '1-Handed (Thumb-In)', desc: 'Traditional pendulum swing, clean thumb exit, and wrist leverage.' },
+            { value: 'two-hand', title: '2-Handed', desc: 'Two-handed footwork, spine tilt, rev-to-speed balance, and spare control.' },
+            { value: 'no-thumb', title: '1-Handed (No-Thumb)', desc: 'Cupped release control, approach balance, and consistent axis rotation.' },
+            { value: 'figuring-out', title: 'Still Finding My Style', desc: 'Straight ball or exploring what feels natural and comfortable on the lanes.' }
+          ]
+        },
+        {
+          key: 'average',
+          title: 'Where is your average sitting right now?',
+          sub: 'Helps us match your first-session pace—from fundamentals to frame-by-frame fine-tuning.',
+          options: [
+            { value: 'under-140', title: 'Under 140 / Beginner', desc: 'Building repeatable footwork, basic spare alignment, and lane comfort.' },
+            { value: '140-179', title: '140 – 179 Average', desc: 'Locking in timing, single-pin spare conversion, and steady pocket hits.' },
+            { value: '180-209', title: '180 – 209 Average', desc: 'Sharpening finer mechanics, reading transition, and closing clean games.' },
+            { value: '210-plus', title: '210+ / Tournament', desc: 'Speed-to-rev tuning, transition play, mental composure, and bag-gap strategy.' }
+          ]
+        },
+        {
+          key: 'goal',
+          title: "What's the #1 thing you want to unlock first?",
+          sub: "Pick the biggest needle-mover right now—we'll build your first-session game plan around it.",
+          options: [
+            { value: 'mental', title: 'Conquer the Mental Game', desc: 'Pre-shot routines, focus cues, and bouncing back from tough breaks.' },
+            { value: 'mechanics', title: 'Learn the Finer Mechanics', desc: 'Timing checkpoints, swing plane, leverage, and clean release.' },
+            { value: 'spares', title: 'Clean Up Spares', desc: 'High-percentage single-pin systems and repeatable targeting.' },
+            { value: 'arsenal', title: 'Master Lane Play & Arsenal', desc: 'Ball reaction, surface adjustments, and fit notes for independent pro shops.' }
+          ]
+        }
+      ];
+
+      const answers = {
+        profile: null,
+        style: null,
+        average: null,
+        goal: null
+      };
+      let quizStepIndex = 0;
+      let editingSingleStep = false;
+      let quizAdvanceTimer = null;
 
       const profileLabels = {
         youth: 'Youth / High School',
         adult: 'Adult League / Competitive',
         senior: 'Senior Bowler',
-        questions: 'Just Have Questions / Getting Started'
+        questions: 'Getting Started / Q&A'
       };
 
       const profileToAgeGroup = {
@@ -4744,9 +4843,28 @@
       const goalLabels = {
         mental: 'Conquer the Mental Game',
         mechanics: 'Learn the Finer Mechanics',
-        spares: 'Clean Up Spares & Consistency',
+        spares: 'Clean Up Spares',
         arsenal: 'Master Lane Play & Arsenal'
       };
+
+      const answerLabelMaps = {
+        profile: profileLabels,
+        style: styleLabels,
+        average: averageLabels,
+        goal: goalLabels
+      };
+
+      const quizStepLabelEl = document.getElementById('quiz-step-label');
+      const quizBreadcrumbsEl = document.getElementById('quiz-breadcrumbs');
+      const quizProgressBarEl = document.getElementById('quiz-progress-bar');
+      const quizProgressFillEl = document.getElementById('quiz-progress-fill');
+      const quizStageEl = document.getElementById('quiz-stage');
+      const quizResultEl = document.getElementById('quiz-result');
+      const quizTitleEl = document.getElementById('quiz-question-title');
+      const quizSubEl = document.getElementById('quiz-question-sub');
+      const quizOptionsGridEl = document.getElementById('quiz-options-grid');
+      const quizBackBtn = document.getElementById('quiz-back-btn');
+      const quizRetakeBtn = document.getElementById('quiz-retake-btn');
 
       const recBadgeEl = document.getElementById('diag-rec-badge');
       const recChipsEl = document.getElementById('diag-rec-chips');
@@ -4767,15 +4885,28 @@
         });
       }
 
-      function renderDiagChips(chipsEl, items) {
-        if (!chipsEl) return;
-        chipsEl.innerHTML = '';
-        items.forEach((text) => {
-          const span = document.createElement('span');
-          span.className = 'diag-chip';
-          span.textContent = text;
-          chipsEl.appendChild(span);
-        });
+      function createChipButton(text, onClick) {
+        const chipBtn = document.createElement('button');
+        chipBtn.type = 'button';
+        chipBtn.className = 'diag-chip-btn';
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = text;
+        const editSpan = document.createElement('span');
+        editSpan.className = 'diag-chip-edit';
+        editSpan.setAttribute('aria-hidden', 'true');
+        editSpan.textContent = '✎';
+        chipBtn.appendChild(labelSpan);
+        chipBtn.appendChild(editSpan);
+        chipBtn.title = `Change "${text}"`;
+        chipBtn.addEventListener('click', onClick);
+        return chipBtn;
+      }
+
+      function replayQuizStageAnimation(el) {
+        if (!el) return;
+        el.style.animation = 'none';
+        void el.offsetHeight;
+        el.style.animation = '';
       }
 
       function computeFocusRecommendation(profile, style, average, goal) {
@@ -4924,43 +5055,183 @@
         };
       }
 
-      function updateDiagnosticUI() {
-        currentRec = computeFocusRecommendation(selectedProfile, selectedStyle, selectedAverage, selectedGoal);
-        recBadgeEl.textContent = `HONEST RECOMMENDATION // ${currentRec.sessionLabel.toUpperCase()}`;
-        renderDiagChips(recChipsEl, [
-          profileLabels[selectedProfile],
-          styleLabels[selectedStyle],
-          averageLabels[selectedAverage]
-        ]);
-        recTitleEl.textContent = currentRec.title;
-        recPlanEl.textContent = currentRec.plan;
-        renderDiagList(recFocusListEl, currentRec.focusPoints);
-        renderDiagList(recBringListEl, currentRec.bringItems);
-        recMetaEl.innerHTML = currentRec.meta;
-      }
-
-      function bindDiagGroup(selector, dataKey, onSelect) {
-        const buttons = document.querySelectorAll(`${selector} .diag-option-btn`);
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            buttons.forEach((b) => {
-              b.classList.remove('selected');
-              b.setAttribute('aria-pressed', 'false');
-            });
-            btn.classList.add('selected');
-            btn.setAttribute('aria-pressed', 'true');
-            onSelect(btn.dataset[dataKey]);
-            updateDiagnosticUI();
-          });
+      function renderQuizBreadcrumbs(activeIdx) {
+        if (!quizBreadcrumbsEl) return;
+        quizBreadcrumbsEl.innerHTML = '';
+        QUIZ_STEPS.forEach((step, idx) => {
+          if (idx === activeIdx || !answers[step.key]) return;
+          const label = answerLabelMaps[step.key][answers[step.key]] || answers[step.key];
+          quizBreadcrumbsEl.appendChild(createChipButton(label, () => {
+            clearTimeout(quizAdvanceTimer);
+            quizStepIndex = idx;
+            renderQuizStep(idx);
+          }));
         });
       }
 
-      bindDiagGroup('#diag-profile-group', 'profile', (val) => { selectedProfile = val; });
-      bindDiagGroup('#diag-style-group', 'style', (val) => { selectedStyle = val; });
-      bindDiagGroup('#diag-average-group', 'average', (val) => { selectedAverage = val; });
-      bindDiagGroup('#diag-goal-group', 'goal', (val) => { selectedGoal = val; });
+      function renderQuizStep(stepIdx) {
+        const step = QUIZ_STEPS[stepIdx];
+        if (!step || !quizStageEl || !quizResultEl) return;
 
-      updateDiagnosticUI();
+        quizResultEl.hidden = true;
+        quizStageEl.hidden = false;
+        replayQuizStageAnimation(quizStageEl);
+
+        const stepNum = stepIdx + 1;
+        if (quizStepLabelEl) {
+          quizStepLabelEl.textContent = editingSingleStep
+            ? `UPDATE ANSWER // QUESTION ${stepNum} OF ${QUIZ_STEPS.length}`
+            : `QUESTION ${stepNum} OF ${QUIZ_STEPS.length}`;
+        }
+        if (quizProgressBarEl) quizProgressBarEl.setAttribute('aria-valuenow', String(stepNum));
+        if (quizProgressFillEl) quizProgressFillEl.style.width = `${(stepNum / QUIZ_STEPS.length) * 100}%`;
+
+        if (quizTitleEl) quizTitleEl.textContent = step.title;
+        if (quizSubEl) quizSubEl.textContent = step.sub;
+
+        renderQuizBreadcrumbs(stepIdx);
+
+        if (quizOptionsGridEl) {
+          quizOptionsGridEl.innerHTML = '';
+          step.options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option-btn';
+            const isSelected = answers[step.key] === opt.value;
+            if (isSelected) btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+            const copyWrap = document.createElement('span');
+            copyWrap.className = 'quiz-opt-copy';
+            const titleEl = document.createElement('span');
+            titleEl.className = 'diag-opt-title';
+            titleEl.textContent = opt.title;
+            const descEl = document.createElement('span');
+            descEl.className = 'diag-opt-desc';
+            descEl.textContent = opt.desc;
+            copyWrap.appendChild(titleEl);
+            copyWrap.appendChild(descEl);
+
+            const arrowEl = document.createElement('span');
+            arrowEl.className = 'quiz-opt-arrow';
+            arrowEl.setAttribute('aria-hidden', 'true');
+            arrowEl.textContent = '→';
+
+            btn.appendChild(copyWrap);
+            btn.appendChild(arrowEl);
+
+            btn.addEventListener('click', () => {
+              clearTimeout(quizAdvanceTimer);
+              answers[step.key] = opt.value;
+              quizOptionsGridEl.querySelectorAll('.quiz-option-btn').forEach((b) => {
+                b.classList.remove('selected');
+                b.setAttribute('aria-pressed', 'false');
+              });
+              btn.classList.add('selected');
+              btn.setAttribute('aria-pressed', 'true');
+
+              quizAdvanceTimer = setTimeout(() => {
+                const allAnswered = QUIZ_STEPS.every((s) => Boolean(answers[s.key]));
+                if (editingSingleStep && allAnswered) {
+                  editingSingleStep = false;
+                  renderQuizResult();
+                } else if (stepIdx < QUIZ_STEPS.length - 1) {
+                  quizStepIndex = stepIdx + 1;
+                  renderQuizStep(quizStepIndex);
+                } else {
+                  quizStepIndex = QUIZ_STEPS.length;
+                  renderQuizResult();
+                }
+              }, 140);
+            });
+
+            quizOptionsGridEl.appendChild(btn);
+          });
+        }
+
+        if (quizBackBtn) {
+          if (editingSingleStep) {
+            quizBackBtn.hidden = false;
+            quizBackBtn.textContent = '← Back to Game Plan';
+          } else if (stepIdx > 0) {
+            quizBackBtn.hidden = false;
+            quizBackBtn.textContent = '← Previous Question';
+          } else {
+            quizBackBtn.hidden = true;
+          }
+        }
+      }
+
+      function renderQuizResult() {
+        if (!quizStageEl || !quizResultEl) return;
+        const profile = answers.profile || 'adult';
+        const style = answers.style || 'one-hand';
+        const average = answers.average || '140-179';
+        const goal = answers.goal || 'mental';
+
+        currentRec = computeFocusRecommendation(profile, style, average, goal);
+
+        quizStageEl.hidden = true;
+        quizResultEl.hidden = false;
+        replayQuizStageAnimation(quizResultEl);
+
+        if (quizStepLabelEl) quizStepLabelEl.textContent = 'YOUR PERSONALIZED GAME PLAN';
+        if (quizBreadcrumbsEl) quizBreadcrumbsEl.innerHTML = '';
+        if (quizProgressBarEl) quizProgressBarEl.setAttribute('aria-valuenow', String(QUIZ_STEPS.length));
+        if (quizProgressFillEl) quizProgressFillEl.style.width = '100%';
+
+        if (recBadgeEl) recBadgeEl.textContent = `RECOMMENDED STARTING POINT // ${currentRec.sessionLabel.toUpperCase()}`;
+        if (recChipsEl) {
+          recChipsEl.innerHTML = '';
+          QUIZ_STEPS.forEach((step, idx) => {
+            const val = answers[step.key] || (idx === 0 ? profile : idx === 1 ? style : idx === 2 ? average : goal);
+            const label = answerLabelMaps[step.key][val] || val;
+            recChipsEl.appendChild(createChipButton(label, () => {
+              clearTimeout(quizAdvanceTimer);
+              editingSingleStep = true;
+              quizStepIndex = idx;
+              renderQuizStep(idx);
+            }));
+          });
+        }
+        if (recTitleEl) recTitleEl.textContent = currentRec.title;
+        if (recPlanEl) recPlanEl.textContent = currentRec.plan;
+        renderDiagList(recFocusListEl, currentRec.focusPoints);
+        renderDiagList(recBringListEl, currentRec.bringItems);
+        if (recMetaEl) recMetaEl.innerHTML = currentRec.meta;
+      }
+
+      if (quizBackBtn) {
+        quizBackBtn.addEventListener('click', () => {
+          clearTimeout(quizAdvanceTimer);
+          if (editingSingleStep && QUIZ_STEPS.every((s) => Boolean(answers[s.key]))) {
+            editingSingleStep = false;
+            renderQuizResult();
+            return;
+          }
+          editingSingleStep = false;
+          if (quizStepIndex > 0) {
+            quizStepIndex -= 1;
+            renderQuizStep(quizStepIndex);
+          }
+        });
+      }
+
+      if (quizRetakeBtn) {
+        quizRetakeBtn.addEventListener('click', () => {
+          clearTimeout(quizAdvanceTimer);
+          answers.profile = null;
+          answers.style = null;
+          answers.average = null;
+          answers.goal = null;
+          editingSingleStep = false;
+          quizStepIndex = 0;
+          currentRec = null;
+          renderQuizStep(0);
+        });
+      }
+
+      renderQuizStep(0);
 
       const viewRecTabBtn = document.getElementById('view-rec-tab-btn');
       if (viewRecTabBtn) {
@@ -4975,20 +5246,24 @@
       if (prefillFocusBtn) {
         prefillFocusBtn.addEventListener('click', () => {
           if (!currentRec) return;
+          const profile = answers.profile || 'adult';
+          const style = answers.style || 'one-hand';
+          const average = answers.average || '140-179';
+          const goal = answers.goal || 'mental';
           const focusBullets = currentRec.focusPoints.map((p) => `- ${p}`).join('\n');
           const noteText = [
-            'Starting Point Finder:',
-            `- Profile: ${profileLabels[selectedProfile]}`,
-            `- Delivery Style: ${styleLabels[selectedStyle]}`,
-            `- Current Average: ${averageLabels[selectedAverage]}`,
-            `- Primary Goal: ${goalLabels[selectedGoal]}`,
+            'Starting Point Quiz:',
+            `- Profile: ${profileLabels[profile]}`,
+            `- Delivery Style: ${styleLabels[style]}`,
+            `- Current Average: ${averageLabels[average]}`,
+            `- Primary Goal: ${goalLabels[goal]}`,
             `- Suggested Path: ${currentRec.title}`,
             'First-Session Game Plan:',
             focusBullets
           ].join('\n');
           prefillBookingForm({
             form: 'booking',
-            ageGroup: profileToAgeGroup[selectedProfile],
+            ageGroup: profileToAgeGroup[profile],
             program: 'private lesson',
             sessionFocus: currentRec.sessionLabel,
             preferredCoach: 'Scott J. Kramer (Founder & Lead Coach)',
