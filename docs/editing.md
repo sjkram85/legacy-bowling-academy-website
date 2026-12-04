@@ -29,7 +29,7 @@ While `ACADEMY_ENDPOINT` is blank, Book a lesson and Send an inquiry prepare a p
 
 Invoices are sent out via the **Timeless Centurion** desk under **Legacy Computing Services, LLC** once a session time is confirmed at Forest Hill Lanes. Legacy Bowling Academy is a DBA of that company and does not have its own bank account or merchant account. Accepted payment methods are **cash**, **PayPal**, and **Venmo (`@LegacyBrands`)**. This site never collects or stores card numbers.
 
-Do not add prices that are not already published in the Sessions section. Private lessons on the page today are $100 a session, with lane lineage at Forest Hill Lanes included. Clinic, camp, and youth-program prices are not published.
+Do not add prices that are not already published in the Sessions section. Private lessons on the page today are $100 for a single session, or $180 (2-pack), $340 (4-pack), and $480 (6-pack) with lane lineage at Forest Hill Lanes included (multi-session packs valid 6 months). Clinic, camp, and youth-program prices are not published.
 
 ## What the form sends
 

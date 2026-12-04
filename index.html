@@ -28,7 +28,7 @@
     "image": "https://legacybowlingacademy.com/assets/og-image.jpg",
     "email": "info@legacybowlingacademy.com",
     "description": "USBC-certified private bowling lessons, mental game coaching, video biomechanical analysis, and unbiased arsenal consults at Forest Hill Lanes in Forest Hill, MD.",
-    "priceRange": "$100",
+    "priceRange": "$100–$480",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "1 Maurice Dr",
@@ -1468,6 +1468,104 @@
       flex-shrink: 0;
       margin-top: 3px;
       color: var(--accent-emerald);
+    }
+
+    .packages-wrap {
+      margin-top: 44px;
+    }
+
+    .packages-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .packages-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .packages-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .package-card {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .package-card.featured {
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-cyber-cyan);
+      background: linear-gradient(160deg, rgba(24, 37, 56, 0.96), rgba(11, 19, 30, 0.98));
+    }
+
+    .package-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-sky);
+    }
+
+    .package-tag.emerald {
+      color: var(--accent-emerald);
+    }
+
+    .package-name {
+      margin-top: 8px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .package-price-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1;
+    }
+
+    .package-per {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+    }
+
+    .package-desc {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .packages-footnote {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.55;
     }
 
     /* =========================================================================
@@ -3731,6 +3829,83 @@
         <div id="session-panel" class="cyber-panel cyber-panel-xl session-panel" role="tabpanel" aria-live="polite">
           <!-- Populated dynamically via JS -->
         </div>
+
+        <!-- All-Inclusive Coaching Packages -->
+        <div id="packages" class="packages-wrap">
+          <div class="packages-header">
+            <div class="eyebrow">ALL-INCLUSIVE PACKAGES &middot; LANE LINEAGE INCLUDED</div>
+            <h3 class="staff-subheading" style="margin-top:2px;">Single Sessions &amp; Multi-Session Packs</h3>
+            <p class="section-lead" style="margin-top:4px;">
+              Start with a single session or save when you commit to a structured progression. Mix and match any private-lesson focus across your pack.
+            </p>
+          </div>
+
+          <div class="packages-grid">
+            <article class="cyber-panel cyber-panel-hover package-card">
+              <div>
+                <div class="package-tag">FLEXIBLE START</div>
+                <h4 class="package-name">Single Session</h4>
+                <div class="package-price-row">
+                  <span class="package-price">$100</span>
+                  <span class="package-per">$100 / session</span>
+                </div>
+                <p class="package-desc">
+                  One focused 1-on-1 lesson covering mechanics, spares, mental game, video, or arsenal review.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" data-book-package="Single Session ($100 — lane lineage included)">Book Single Session</button>
+            </article>
+
+            <article class="cyber-panel cyber-panel-hover package-card">
+              <div>
+                <div class="package-tag emerald">SAVE $20</div>
+                <h4 class="package-name">2-Session Pack</h4>
+                <div class="package-price-row">
+                  <span class="package-price">$180</span>
+                  <span class="package-per">$90 / session</span>
+                </div>
+                <p class="package-desc">
+                  Great for an initial tune-up plus a follow-up check-in to groove timing and spares cleanly.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" data-book-package="2-Session Pack ($180 — $90/session, save $20)">Choose 2-Session Pack</button>
+            </article>
+
+            <article class="cyber-panel cyber-panel-hover package-card featured">
+              <div>
+                <div class="package-tag">MOST POPULAR &middot; SAVE $60</div>
+                <h4 class="package-name">4-Session Pack</h4>
+                <div class="package-price-row">
+                  <span class="package-price">$340</span>
+                  <span class="package-per">$85 / session</span>
+                </div>
+                <p class="package-desc">
+                  Full progression across physical mechanics, spare systems, video checkpoints, and lane transition.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" data-book-package="4-Session Pack ($340 — $85/session, save $60)">Choose 4-Session Pack</button>
+            </article>
+
+            <article class="cyber-panel cyber-panel-hover package-card">
+              <div>
+                <div class="package-tag emerald">BEST VALUE &middot; SAVE $120</div>
+                <h4 class="package-name">6-Session Pack</h4>
+                <div class="package-price-row">
+                  <span class="package-price">$480</span>
+                  <span class="package-per">$80 / session</span>
+                </div>
+                <p class="package-desc">
+                  Season-long coaching blueprint with side-by-side video progress, mental-game work, and arsenal tuning.
+                </p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-block" data-book-package="6-Session Pack ($480 — $80/session, save $120)">Choose 6-Session Pack</button>
+            </article>
+          </div>
+
+          <p class="packages-footnote">
+            Every session includes lane lineage at Forest Hill Lanes, written coaching notes, and digital drills. Multi-session packs are valid for 6 months from purchase.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -3755,7 +3930,7 @@
             <div class="num-badge cyan">01</div>
             <h3>Private Lessons</h3>
             <p>
-              One bowler, one coach, on the lanes at Forest Hill Lanes. Every private lesson&mdash;finer mechanics, mental game, video breakdown, or arsenal consult&mdash;is $100 a session, with lane lineage included (no separate lane fee at the center). <a class="text-link" href="#sessions">See what each session includes.</a>
+              One bowler, one coach, on the lanes at Forest Hill Lanes. Single sessions are $100, or save with 2- ($180), 4- ($340), and 6-session ($480) packs&mdash;all with lane lineage included (no separate lane fee at the center). <a class="text-link" href="#packages">Compare session packages.</a>
             </p>
             <button type="button" class="btn btn-primary" data-book-program="private lesson">Book a private lesson</button>
           </article>
@@ -4299,7 +4474,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Yes! The <strong>$100 session rate includes lane lineage</strong> at <strong>Forest Hill Lanes</strong>, so you do not need to pay a separate lane fee at the front desk.
+              Yes! All private coaching rates&mdash;<strong>$100 single sessions</strong> and multi-session packs (<strong>$180 / $340 / $480</strong>)&mdash;include <strong>lane lineage</strong> at <strong>Forest Hill Lanes</strong>, so you do not need to pay a separate lane fee at the front desk.
             </div>
           </div>
 
@@ -4323,7 +4498,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Yes&mdash;submit the booking form below and you&rsquo;ll receive an instant confirmation. Once we confirm your lane time at Forest Hill Lanes, we email an invoice for the all-inclusive $100 session (lane lineage included). We accept PayPal, Venmo (@LegacyBrands), and cash.
+              Yes&mdash;submit the booking form below and you&rsquo;ll receive an instant confirmation. Once we confirm your lane time at Forest Hill Lanes, we email an invoice for your single session ($100) or package ($180 / $340 / $480), all with lane lineage included. We accept PayPal, Venmo (@LegacyBrands), and cash.
             </div>
           </div>
 
@@ -4335,7 +4510,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Life happens! Because your <strong>$100 session covers reserved lane lineage</strong> at Forest Hill Lanes, please give at least <strong>24 hours&rsquo; notice</strong> if you need to reschedule or cancel so we can release the lanes. Same-day reschedules for illness or family emergencies are always handled with common sense.
+              Life happens! Because each session covers reserved lane lineage at Forest Hill Lanes, please give at least <strong>24 hours&rsquo; notice</strong> if you need to reschedule or cancel so we can release the lanes. Same-day reschedules for illness or family emergencies are always handled with common sense. Multi-session packs are valid for 6 months from purchase.
             </div>
           </div>
 
@@ -4347,7 +4522,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Yes! A private coaching session makes a great gift for birthdays, holidays, or league teammates. Send an inquiry below with the recipient&rsquo;s name and your email for billing&mdash;we&rsquo;ll email an invoice (PayPal, Venmo <code>@LegacyBrands</code>, or cash) and coordinate the lane time whenever they&rsquo;re ready.
+              Yes! A single lesson or multi-session pack makes a great gift for birthdays, holidays, or league teammates. Send an inquiry below with the recipient&rsquo;s name and your email for billing&mdash;we&rsquo;ll email an invoice (PayPal, Venmo <code>@LegacyBrands</code>, or cash) and coordinate the lane time whenever they&rsquo;re ready.
             </div>
           </div>
         </div>
@@ -4362,7 +4537,7 @@
         <div class="eyebrow">BOOK &amp; PAY</div>
         <h2 class="section-heading">Book the Time. Pay From Your Invoice.</h2>
         <p class="section-lead">
-          Book your session first so we can confirm lanes at Forest Hill Lanes. Once confirmed, we email an all-inclusive $100 invoice (lane lineage included).
+          Book your session or package first so we can confirm lanes at Forest Hill Lanes. Once confirmed, we email an all-inclusive invoice ($100 single session, or $180 / $340 / $480 packs &mdash; lane lineage included).
         </p>
 
         <div class="pay-grid">
@@ -4371,12 +4546,13 @@
             <h3 class="pay-title">Simple, All-Inclusive Billing</h3>
             <ul class="handoff-list">
               <li><strong>Invoiced by email:</strong> Once your session is confirmed, an official invoice is emailed to you under our parent company, <strong>Legacy Computing Services, LLC</strong>&mdash;so you'll recognize the name on your receipt or statement.</li>
+              <li><strong>Single sessions &amp; packages:</strong> Choose a <strong>$100 single session</strong> or save with a <strong>2- ($180)</strong>, <strong>4- ($340)</strong>, or <strong>6-session ($480)</strong> pack (valid 6 months).</li>
               <li><strong>Accepted payment methods:</strong> We accept <strong>PayPal</strong>, <strong>Venmo (<code>@LegacyBrands</code>)</strong>, and <strong>cash</strong> (in person at Forest Hill Lanes).</li>
-              <li><strong>Lane lineage included:</strong> Your $100 session fee covers lane lineage at Forest Hill Lanes&mdash;you do not need to pay a separate lane fee at the front desk.</li>
+              <li><strong>Lane lineage included:</strong> Every session fee covers lane lineage at Forest Hill Lanes&mdash;you do not need to pay a separate lane fee at the front desk.</li>
               <li><strong>Book first, pay after confirmation:</strong> Submitting a booking request never charges you. We confirm your date and time before sending an invoice.</li>
             </ul>
             <p class="field-hint" style="margin-top:16px;">
-              Looking for session rates? <a class="text-link" href="#sessions">See What Each Session Takes &rarr;</a>
+              Compare options: <a class="text-link" href="#packages">Single Sessions &amp; Multi-Session Packs &rarr;</a>
             </p>
           </div>
 
@@ -4388,7 +4564,7 @@
             </p>
             <div class="pay-actions">
               <a href="#contact" class="btn btn-primary">Book a Session &rarr;</a>
-              <a href="#sessions" class="btn btn-secondary">See Session Scope</a>
+              <a href="#packages" class="btn btn-secondary">View Packages</a>
             </div>
           </div>
         </div>
@@ -4424,7 +4600,7 @@
                 <ul class="handoff-list">
                   <li><strong>Home Center:</strong> Forest Hill Lanes (<strong>1 Maurice Dr, Forest Hill, MD 21050</strong> &middot; <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Forest+Hill+Lanes+1+Maurice+Dr+Forest+Hill+MD+21050" target="_blank" rel="noopener noreferrer">Get Directions &nearr;</a>)&mdash;welcoming youth, adult, and senior bowlers from Bel Air, Forest Hill, Abingdon, Fallston &amp; Cecil County.</li>
                   <li><strong>Independent Pro Shops:</strong> You leave with clear fit, PAP verification, and surface notes you can bring to independent pro shops.</li>
-                  <li><strong>Payment &amp; Lanes:</strong> Private lessons are $100 all-inclusive (lane lineage at Forest Hill Lanes is covered&mdash;nothing extra at the desk). After confirmation, an invoice is emailed to you&mdash;<strong>PayPal</strong>, <strong>Venmo (<code>@LegacyBrands</code>)</strong>, and <strong>cash</strong> are accepted (see <a class="text-link" href="#pay">Book &amp; Pay</a>).</li>
+                  <li><strong>Payment &amp; Lanes:</strong> Private lessons are $100 single or save with 2- ($180), 4- ($340), and 6-session ($480) packs&mdash;all with Forest Hill Lanes lane lineage covered. After confirmation, an invoice is emailed to you (<strong>PayPal</strong>, <strong>Venmo <code>@LegacyBrands</code></strong>, and <strong>cash</strong> accepted; see <a class="text-link" href="#pay">Book &amp; Pay</a>).</li>
                 </ul>
               </div>
             </div>
@@ -4500,6 +4676,16 @@
                     <option value="Video &amp; Biomechanical Breakdown">Video &amp; Biomechanical Breakdown</option>
                     <option value="Arsenal &amp; Layout Consult">Arsenal &amp; Layout Consult</option>
                     <option value="General Questions / Getting Started">General Questions / Getting Started</option>
+                  </select>
+                </div>
+
+                <div class="field-group" id="lesson-package-group" hidden>
+                  <label for="lesson-package">Session package</label>
+                  <select id="lesson-package" name="lessonPackage" class="field-input">
+                    <option value="Single Session ($100 — lane lineage included)">Single Session ($100 — lane lineage included)</option>
+                    <option value="2-Session Pack ($180 — $90/session, save $20)">2-Session Pack ($180 — $90/session, save $20)</option>
+                    <option value="4-Session Pack ($340 — $85/session, save $60)">4-Session Pack ($340 — $85/session, save $60)</option>
+                    <option value="6-Session Pack ($480 — $80/session, save $120)">6-Session Pack ($480 — $80/session, save $120)</option>
                   </select>
                 </div>
 
@@ -5752,6 +5938,8 @@
       const ageGroupSelect = document.getElementById('age-group');
       const coachSelect = document.getElementById('preferred-coach');
       const sessionFocusSelect = document.getElementById('session-focus');
+      const lessonPackageSelect = document.getElementById('lesson-package');
+      const lessonPackageGroup = document.getElementById('lesson-package-group');
       const messageTextarea = document.getElementById('message-notes');
       const programSelect = document.getElementById('program');
       const goalsInput = document.getElementById('goals');
@@ -5819,8 +6007,10 @@
 
       function syncSessionFocusVisibility() {
         const group = document.getElementById('session-focus-group');
-        if (!group || !programSelect) return;
-        group.hidden = programSelect.value !== 'private lesson';
+        if (!programSelect) return;
+        const isPrivate = programSelect.value === 'private lesson';
+        if (group) group.hidden = !isPrivate;
+        if (lessonPackageGroup) lessonPackageGroup.hidden = !isPrivate;
       }
 
       function clearInvalid() {
@@ -5849,6 +6039,7 @@
         }
         if (opts.preferredCoach && coachSelect) coachSelect.value = opts.preferredCoach;
         if (opts.sessionFocus && sessionFocusSelect) sessionFocusSelect.value = opts.sessionFocus;
+        if (opts.lessonPackage && lessonPackageSelect) lessonPackageSelect.value = opts.lessonPackage;
         if (typeof opts.goals === 'string' && goalsInput) goalsInput.value = opts.goals;
         if (typeof opts.preferredTimes === 'string' && timesInput) timesInput.value = opts.preferredTimes;
         if (typeof opts.message === 'string' && messageTextarea) messageTextarea.value = opts.message;
@@ -5935,6 +6126,18 @@
         });
       });
 
+      document.querySelectorAll('[data-book-package]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pkg = btn.getAttribute('data-book-package') || '';
+          prefillBookingForm({
+            form: 'booking',
+            program: 'private lesson',
+            lessonPackage: pkg
+          });
+          showToast('Package selected', `Selected "${pkg}" below.`);
+        });
+      });
+
       if (programSelect) {
         programSelect.addEventListener('change', syncSessionFocusVisibility);
       }
@@ -6004,8 +6207,14 @@
         const ageGroup = ageGroupSelect ? ageGroupSelect.value : '';
         let goals = goalsInput ? goalsInput.value.trim() : '';
         const sessionFocus = sessionFocusSelect ? sessionFocusSelect.value.trim() : '';
-        if (program === 'private lesson' && sessionFocus && !goals.includes(sessionFocus)) {
-          goals = goals ? `Session focus: ${sessionFocus}\n${goals}` : sessionFocus;
+        const lessonPackage = lessonPackageSelect ? lessonPackageSelect.value.trim() : '';
+        if (program === 'private lesson') {
+          const extras = [];
+          if (lessonPackage && !goals.includes(lessonPackage)) extras.push(`Package: ${lessonPackage}`);
+          if (sessionFocus && !goals.includes(sessionFocus)) extras.push(`Session focus: ${sessionFocus}`);
+          if (extras.length) {
+            goals = goals ? `${extras.join('\n')}\n${goals}` : extras.join('\n');
+          }
         }
         return {
           form: currentMode === 'inquiry' ? 'inquiry' : 'booking',
