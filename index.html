@@ -1913,7 +1913,7 @@
     @media (min-width: 900px) {
       .diag-result-card {
         flex-direction: row;
-        align-items: center;
+        align-items: flex-start;
         gap: 32px;
       }
     }
@@ -1956,6 +1956,95 @@
 
     .diag-rec-meta strong {
       color: var(--text-primary);
+    }
+
+    .diag-option-btn.compact {
+      padding: 16px 18px;
+    }
+
+    .diag-rec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .diag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(24, 162, 214, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-sky);
+    }
+
+    .diag-gameplan-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .diag-gameplan-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .diag-plan-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid var(--border-slate);
+    }
+
+    .diag-plan-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .diag-plan-box-title.emerald {
+      color: var(--accent-emerald);
+    }
+
+    .diag-plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .diag-plan-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .diag-plan-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+    }
+
+    .diag-plan-box.bring .diag-plan-list li::before {
+      color: var(--accent-emerald);
     }
 
     .diag-result-actions {
@@ -3377,29 +3466,29 @@
         <div class="eyebrow">SELF-CHECK</div>
         <h2 class="section-heading">Find Your Starting Point</h2>
         <p class="section-lead">
-          Not sure which session fits best? Pick your bowler profile and primary goal below to see our typical recommendation.
+          Not sure which session fits best? Pick your profile, delivery style, average range, and primary goal below for a tailored first-session game plan.
         </p>
 
         <div class="diagnostic-shell">
           <div>
             <div class="diag-row-label">Step 01 // Select Bowler Profile</div>
-            <div class="diag-options-grid" id="diag-profile-group">
-              <button type="button" class="diag-option-btn selected" data-profile="youth">
+            <div class="diag-options-grid" id="diag-profile-group" role="group" aria-label="Bowler Profile">
+              <button type="button" class="diag-option-btn selected" data-profile="youth" aria-pressed="true">
                 <span class="diag-opt-tag">PROFILE 01</span>
                 <span class="diag-opt-title">Youth / High School</span>
                 <span class="diag-opt-desc">Building clean fundamentals, spare confidence, and tournament composure.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-profile="adult">
+              <button type="button" class="diag-option-btn" data-profile="adult" aria-pressed="false">
                 <span class="diag-opt-tag">PROFILE 02</span>
                 <span class="diag-opt-title">Adult League / Competitive</span>
                 <span class="diag-opt-desc">Breaking through scoring plateaus and reading weekly lane transition.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-profile="senior">
+              <button type="button" class="diag-option-btn" data-profile="senior" aria-pressed="false">
                 <span class="diag-opt-tag">PROFILE 03</span>
                 <span class="diag-opt-title">Senior Bowler</span>
                 <span class="diag-opt-desc">Effortless leverage, physical comfort, and reliable spare execution.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-profile="questions">
+              <button type="button" class="diag-option-btn" data-profile="questions" aria-pressed="false">
                 <span class="diag-opt-tag">PROFILE 04</span>
                 <span class="diag-opt-title">Getting Started / Q&amp;A</span>
                 <span class="diag-opt-desc">Plain-English answers on mechanics, hook, spares, or gear basics.</span>
@@ -3408,24 +3497,76 @@
           </div>
 
           <div>
-            <div class="diag-row-label">Step 02 // Select Primary Goal</div>
-            <div class="diag-options-grid" id="diag-goal-group">
-              <button type="button" class="diag-option-btn selected" data-goal="mental">
+            <div class="diag-row-label">Step 02 // Delivery Style</div>
+            <div class="diag-options-grid" id="diag-style-group" role="group" aria-label="Delivery Style">
+              <button type="button" class="diag-option-btn compact selected" data-style="one-hand" aria-pressed="true">
+                <span class="diag-opt-tag">STYLE 01</span>
+                <span class="diag-opt-title">1-Handed (Thumb-In)</span>
+                <span class="diag-opt-desc">Traditional pendulum swing, clean thumb exit, and wrist leverage.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact" data-style="two-hand" aria-pressed="false">
+                <span class="diag-opt-tag">STYLE 02</span>
+                <span class="diag-opt-title">2-Handed</span>
+                <span class="diag-opt-desc">Two-handed footwork, spine tilt, rev-to-speed balance, and spare control.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact" data-style="no-thumb" aria-pressed="false">
+                <span class="diag-opt-tag">STYLE 03</span>
+                <span class="diag-opt-title">1-Handed (No-Thumb)</span>
+                <span class="diag-opt-desc">Cupped release control, approach balance, and consistent axis rotation.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact" data-style="figuring-out" aria-pressed="false">
+                <span class="diag-opt-tag">STYLE 04</span>
+                <span class="diag-opt-title">Still Finding My Style</span>
+                <span class="diag-opt-desc">Straight ball or exploring what feels natural and comfortable on the lanes.</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="diag-row-label">Step 03 // Current Average Range</div>
+            <div class="diag-options-grid" id="diag-average-group" role="group" aria-label="Current Average Range">
+              <button type="button" class="diag-option-btn compact" data-average="under-140" aria-pressed="false">
+                <span class="diag-opt-tag">AVG 01</span>
+                <span class="diag-opt-title">Under 140 / Beginner</span>
+                <span class="diag-opt-desc">Building repeatable footwork, basic spare alignment, and lane comfort.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact selected" data-average="140-179" aria-pressed="true">
+                <span class="diag-opt-tag">AVG 02</span>
+                <span class="diag-opt-title">140 &ndash; 179 Average</span>
+                <span class="diag-opt-desc">Locking in timing, single-pin spare conversion, and steady pocket hits.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact" data-average="180-209" aria-pressed="false">
+                <span class="diag-opt-tag">AVG 03</span>
+                <span class="diag-opt-title">180 &ndash; 209 Average</span>
+                <span class="diag-opt-desc">Sharpening finer mechanics, reading transition, and closing clean games.</span>
+              </button>
+              <button type="button" class="diag-option-btn compact" data-average="210-plus" aria-pressed="false">
+                <span class="diag-opt-tag">AVG 04</span>
+                <span class="diag-opt-title">210+ / Tournament</span>
+                <span class="diag-opt-desc">Speed-to-rev tuning, transition play, mental composure, and bag-gap strategy.</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="diag-row-label">Step 04 // Select Primary Goal</div>
+            <div class="diag-options-grid" id="diag-goal-group" role="group" aria-label="Primary Goal">
+              <button type="button" class="diag-option-btn selected" data-goal="mental" aria-pressed="true">
                 <span class="diag-opt-tag">GOAL 01</span>
                 <span class="diag-opt-title">Conquer the Mental Game</span>
                 <span class="diag-opt-desc">Pre-shot routines, focus cues, and bouncing back from tough breaks.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-goal="mechanics">
+              <button type="button" class="diag-option-btn" data-goal="mechanics" aria-pressed="false">
                 <span class="diag-opt-tag">GOAL 02</span>
                 <span class="diag-opt-title">Learn the Finer Mechanics</span>
                 <span class="diag-opt-desc">Timing checkpoints, swing plane, leverage, and clean release.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-goal="spares">
+              <button type="button" class="diag-option-btn" data-goal="spares" aria-pressed="false">
                 <span class="diag-opt-tag">GOAL 03</span>
                 <span class="diag-opt-title">Clean Up Spares</span>
                 <span class="diag-opt-desc">High-percentage single-pin systems and repeatable targeting.</span>
               </button>
-              <button type="button" class="diag-option-btn" data-goal="arsenal">
+              <button type="button" class="diag-option-btn" data-goal="arsenal" aria-pressed="false">
                 <span class="diag-opt-tag">GOAL 04</span>
                 <span class="diag-opt-title">Master Lane Play &amp; Arsenal</span>
                 <span class="diag-opt-desc">Ball reaction, surface adjustments, and fit notes for independent pro shops.</span>
@@ -3437,10 +3578,21 @@
           <div class="diag-result-card" aria-live="polite">
             <div class="diag-result-body">
               <div class="diag-rec-badge" id="diag-rec-badge">HONEST RECOMMENDATION // MENTAL GAME &amp; LANE PLAY</div>
+              <div class="diag-rec-chips" id="diag-rec-chips"></div>
               <h3 class="diag-rec-title" id="diag-rec-title">Pre-Shot Routine &amp; Mental Game Mastery</h3>
               <p class="diag-rec-plan" id="diag-rec-plan">
                 Real mental toughness doesn't happen overnight&mdash;with persistence and focus, we'll establish a repeatable pre-shot routine, quiet distractions between frames, and give you a clear reset plan whenever the lanes get tricky.
               </p>
+              <div class="diag-gameplan-grid">
+                <div class="diag-plan-box">
+                  <div class="diag-plan-box-title">FIRST-SESSION GAME PLAN</div>
+                  <ul class="diag-plan-list" id="diag-rec-focus-list"></ul>
+                </div>
+                <div class="diag-plan-box bring">
+                  <div class="diag-plan-box-title emerald">WHAT TO BRING</div>
+                  <ul class="diag-plan-list" id="diag-rec-bring-list"></ul>
+                </div>
+              </div>
               <div class="diag-rec-meta" id="diag-rec-meta">
                 <strong>Estimated Scope:</strong> 60 minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer
               </div>
@@ -4557,6 +4709,8 @@
          4. SECTION 04 // INTERACTIVE FOCUS FINDER
          ---------------------------------------------------------------------- */
       let selectedProfile = 'youth';
+      let selectedStyle = 'one-hand';
+      let selectedAverage = '140-179';
       let selectedGoal = 'mental';
 
       const profileLabels = {
@@ -4573,6 +4727,20 @@
         questions: 'adult'
       };
 
+      const styleLabels = {
+        'one-hand': '1-Handed (Thumb-In)',
+        'two-hand': '2-Handed',
+        'no-thumb': '1-Handed (No-Thumb)',
+        'figuring-out': 'Still Finding My Style'
+      };
+
+      const averageLabels = {
+        'under-140': 'Under 140 / Beginner',
+        '140-179': '140 – 179 Average',
+        '180-209': '180 – 209 Average',
+        '210-plus': '210+ / Tournament'
+      };
+
       const goalLabels = {
         mental: 'Conquer the Mental Game',
         mechanics: 'Learn the Finer Mechanics',
@@ -4581,88 +4749,216 @@
       };
 
       const recBadgeEl = document.getElementById('diag-rec-badge');
+      const recChipsEl = document.getElementById('diag-rec-chips');
       const recTitleEl = document.getElementById('diag-rec-title');
       const recPlanEl = document.getElementById('diag-rec-plan');
+      const recFocusListEl = document.getElementById('diag-rec-focus-list');
+      const recBringListEl = document.getElementById('diag-rec-bring-list');
       const recMetaEl = document.getElementById('diag-rec-meta');
       let currentRec = null;
 
-      function computeFocusRecommendation(profile, goal) {
+      function renderDiagList(listEl, items) {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+        items.forEach((text) => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          listEl.appendChild(li);
+        });
+      }
+
+      function renderDiagChips(chipsEl, items) {
+        if (!chipsEl) return;
+        chipsEl.innerHTML = '';
+        items.forEach((text) => {
+          const span = document.createElement('span');
+          span.className = 'diag-chip';
+          span.textContent = text;
+          chipsEl.appendChild(span);
+        });
+      }
+
+      function computeFocusRecommendation(profile, style, average, goal) {
+        let tabKey = 'mechanics';
+        let sessionLabel = profile === 'questions'
+          ? 'General Questions / Getting Started'
+          : 'Finer Mechanics & 1-on-1 Coaching';
+        let duration = '60 Minutes';
+        let title = 'Finer Mechanics & Foundational Q&A';
+        let plan = "No pressure and no jargon—we'll answer your questions on the lanes, examine your natural timing and release, and give you 1–2 practical drills you can groove at your own pace.";
+        let primaryPoint = 'Lock in clean pushaway timing, balanced foul-line finish, and 1–2 repeatable practice drills.';
+
         if (goal === 'mental') {
-          return {
-            tabKey: 'mental',
-            sessionLabel: 'Mental Game & Lane Play',
-            title: profile === 'senior'
-              ? 'Calm Composure & Confident Frame-by-Frame Focus'
-              : 'Pre-Shot Routine & Mental Game Mastery',
-            plan: "Real mental toughness doesn't happen overnight—with persistence and focus, we'll establish a repeatable pre-shot routine, quiet distractions between frames, and give you a clear reset plan whenever the lanes get tricky.",
-            meta: '<strong>Estimated Scope:</strong> 60 Minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer'
-          };
-        }
+          tabKey = 'mental';
+          sessionLabel = 'Mental Game & Lane Play';
+          duration = '60 Minutes';
+          if (average === '210-plus') {
+            title = 'Tournament Composure & Transition Decision Plan';
+            plan = "At 210+, physical talent is rarely what leaks pins—indecision during transition and carrying frustration frame-to-frame are. We'll sharpen your pre-shot reset and build an objective move vs. ball-change trigger.";
+            primaryPoint = 'Frame-by-frame pressure reset and objective move vs. ball-change decision rules.';
+          } else if (profile === 'senior') {
+            title = 'Calm Composure & Confident Frame-by-Frame Focus';
+            plan = "Real mental toughness doesn't happen overnight—with persistence and focus, we'll establish a calm, repeatable pre-shot routine and give you clear reads whenever the lanes transition.";
+            primaryPoint = 'Repeatable breath/target routine to stay calm and trust your natural tempo.';
+          } else {
+            title = 'Pre-Shot Routine & Mental Game Mastery';
+            plan = "Real mental toughness doesn't happen overnight—with persistence and focus, we'll establish a repeatable pre-shot routine, quiet distractions between frames, and give you a clear reset plan whenever the lanes get tricky.";
+            primaryPoint = 'Structured pre-shot routine plus a 10-second reset cue after splits or ringing corner pins.';
+          }
+        } else if (goal === 'arsenal') {
+          tabKey = 'arsenal';
+          sessionLabel = 'Arsenal & Layout Consult';
+          duration = '45–60 minutes';
+          if (average === 'under-140' || style === 'figuring-out') {
+            title = 'Starter Equipment Check & Plain-English Lane Play';
+            plan = "Before spending money on a new ball, let's verify what you already throw on Forest Hill Lanes. We'll explain hook and coverstock basics in plain English and give you honest fit notes you can take to independent pro shops.";
+            primaryPoint = 'Honest baseline check of your current ball before buying anything new.';
+          } else if (profile === 'questions') {
+            title = 'Plain-English Equipment & Lane-Play Q&A';
+            plan = "We'll evaluate your current equipment on Forest Hill Lanes, explain how coverstocks and surface grit shape ball motion, and give you clear fit and layout notes for independent pro shops so every ball in your bag has a clear job.";
+            primaryPoint = 'Live ball-reaction comparison and clear PAP/surface notes ready for independent pro shops.';
+          } else {
+            title = 'Lane Transition Strategy & Arsenal Gap Audit';
+            plan = "We'll evaluate your current equipment on Forest Hill Lanes, map coverstock strength and surface grit across real league transition, and prepare dual-angle layout and fit specs you can bring to independent pro shops.";
+            primaryPoint = 'On-lane bag-gap audit, surface grit plan, and PAP/layout specs ready for independent pro shops.';
+          }
+        } else if (goal === 'mechanics') {
+          const recommendVideo =
+            average === '180-209' ||
+            average === '210-plus' ||
+            ((profile === 'adult' || profile === 'senior') && average !== 'under-140' && style !== 'figuring-out');
 
-        if (goal === 'arsenal') {
-          return {
-            tabKey: 'arsenal',
-            sessionLabel: 'Arsenal & Layout Consult',
-            title: profile === 'questions'
-              ? 'Plain-English Equipment & Lane-Play Q&A'
-              : 'Lane Transition Strategy & Arsenal Gap Audit',
-            plan: "We'll evaluate your current equipment on Forest Hill Lanes, explain how coverstocks and surface grit shape ball motion, and give you clear fit and layout notes for independent pro shops so every ball in your bag has a clear job.",
-            meta: '<strong>Estimated Scope:</strong> 45–60 minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer'
-          };
-        }
-
-        if (goal === 'mechanics' && (profile === 'adult' || profile === 'senior')) {
-          return {
-            tabKey: 'video',
-            sessionLabel: 'Video & Biomechanical Breakdown',
-            title: profile === 'senior'
+          if (recommendVideo) {
+            tabKey = 'video';
+            sessionLabel = 'Video & Biomechanical Breakdown';
+            duration = '60–75 minutes';
+            title = profile === 'senior'
               ? 'Effortless Leverage & Mechanical Efficiency Review'
-              : 'Finer Mechanics & Frame-by-Frame Release Blueprint',
-            plan: profile === 'senior'
+              : 'Finer Mechanics & Frame-by-Frame Release Blueprint';
+            plan = profile === 'senior'
               ? "We'll use slow-motion video to maximize smooth timing and effortless leverage—protecting your comfort while sharpening accuracy and pin carry through persistent, focused drills."
-              : "Seeing your swing plane, timing, and release frame by frame removes guesswork. We'll isolate the 1–2 finer mechanical adjustments that unlock consistency and send you home with annotated clips.",
-            meta: '<strong>Estimated Scope:</strong> 60–75 minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer'
-          };
+              : "Seeing your swing plane, timing, and release frame by frame removes guesswork. We'll isolate the 1–2 finer mechanical adjustments that unlock consistency and send you home with annotated clips.";
+            primaryPoint = 'Rear & side slow-motion video checkpoint audit (timing, swing plane, and rev/speed match).';
+          } else {
+            tabKey = 'mechanics';
+            sessionLabel = profile === 'questions'
+              ? 'General Questions / Getting Started'
+              : 'Finer Mechanics & 1-on-1 Coaching';
+            duration = '60 Minutes';
+            title = average === 'under-140' || style === 'figuring-out'
+              ? 'Foundational Approach, Balance & Clean Release'
+              : 'Finer Mechanics & Timing Checkpoints';
+            plan = "No pressure and no jargon—we'll break down your natural approach tempo and release on Forest Hill Lanes, then lock in 1–2 simple drills you can repeat with confidence.";
+            primaryPoint = 'Clean 4- or 5-step timing checkpoints, balanced finish at the foul line, and relaxed swing tempo.';
+          }
+        } else if (goal === 'spares') {
+          tabKey = 'mechanics';
+          sessionLabel = 'Finer Mechanics & 1-on-1 Coaching';
+          duration = '60 Minutes';
+          title = average === '180-209' || average === '210-plus'
+            ? 'Precision Corner-Pin & Multi-Pin Spare Conversion'
+            : 'High-Percentage Spare System & Repeatability';
+          plan = average === '180-209' || average === '210-plus'
+            ? "Missing 1–2 makeable spares a night is the difference between 195 and 215+. We'll lock in a repeatable visual targeting system, wrist stability, and flattening your hand through the ball on corner pins."
+            : "Picking up single-pin spares is the fastest, most reliable way to raise your average. With persistence and focus, we'll lock in a clean visual spare system and steady approach balance.";
+          primaryPoint = 'Visual spare targeting map (corner pins + clusters) with repeatable foot-to-target alignment.';
+        }
+
+        const styleFocusByKey = {
+          'one-hand': '1-Handed mechanics: free pendulum swing, clean thumb exit at the bottom, and firm wrist leverage.',
+          'two-hand': '2-Handed mechanics: skip-step rhythm, spine tilt, speed-to-rev balance, and flattening the hand on spares.',
+          'no-thumb': 'No-Thumb release: elbow tuck, controlled ball speed, foul-line balance, and consistent axis rotation.',
+          'figuring-out': 'Comfort-first delivery: testing grip feel and natural tempo so your swing feels relaxed, not forced.'
+        };
+
+        let profileTakeaway = 'Leave with 1–2 plain-English drills so every practice game at Forest Hill Lanes has a clear purpose.';
+        if (profile === 'youth') {
+          profileTakeaway = 'Youth-friendly takeaway cues and confidence drills designed for steady growth between school or Saturday leagues.';
+        } else if (profile === 'senior') {
+          profileTakeaway = 'Joint-friendly leverage adjustments that maximize pin carry and spare accuracy without adding physical strain.';
+        } else if (average === '210-plus') {
+          profileTakeaway = 'Objective lane-transition benchmarks and written adjustment notes for tournament blocks and high-scoring league pairs.';
+        } else if (average === 'under-140') {
+          profileTakeaway = 'Simple, zero-overwhelm checklist covering alignment, basic spare shooting, and what to work on next practice.';
+        }
+
+        let bringItems;
+        if (average === 'under-140' || style === 'figuring-out') {
+          bringItems = [
+            'Your own ball if you have one (house balls and rental shoes are completely fine)',
+            'Comfortable athletic shoes/clothing and any wrist support or tape you use',
+            'Your top 1–2 questions about hook, spares, or comfortable grip'
+          ];
+        } else if (goal === 'arsenal') {
+          bringItems = [
+            'Your current bowling bag / league or tournament arsenal',
+            'Notes on which lane conditions or transitions give you the biggest trouble',
+            'Any existing PAP or layout notes (we verify live on Forest Hill Lanes)'
+          ];
+        } else if (tabKey === 'video') {
+          bringItems = [
+            '2–3 of your most-used bowling balls to compare roll and axis rotation',
+            'Bowling shoes and readiness for 15–20 baseline video shots',
+            'Email address for your annotated slow-motion takeaway clips'
+          ];
+        } else {
+          bringItems = [
+            'Your primary strike and spare ball (plus bowling shoes, tape, or wrist brace)',
+            'Recent league or practice notes on where pins or spares are slipping away',
+            'An open mindset—no overhaul unless the lanes actually show we need one'
+          ];
         }
 
         return {
-          tabKey: 'mechanics',
-          sessionLabel: profile === 'questions' ? 'General Questions / Getting Started' : 'Finer Mechanics & 1-on-1 Coaching',
-          title: goal === 'spares'
-            ? 'High-Percentage Spare System & Repeatability'
-            : 'Finer Mechanics & Foundational Q&A',
-          plan: goal === 'spares'
-            ? "Picking up single-pin spares is the fastest, most reliable way to raise your average. With persistence and focus, we'll lock in a clean visual spare system and steady approach balance."
-            : "No pressure and no jargon—we'll answer your questions on the lanes, examine your natural timing and release, and give you 1–2 practical drills you can groove at your own pace.",
-          meta: '<strong>Estimated Scope:</strong> 60 Minutes &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer'
+          tabKey,
+          sessionLabel,
+          title,
+          plan,
+          focusPoints: [
+            primaryPoint,
+            styleFocusByKey[style] || styleFocusByKey['one-hand'],
+            profileTakeaway
+          ],
+          bringItems,
+          meta: `<strong>Estimated Scope:</strong> ${duration} &middot; $100 / session (lane lineage included) &middot; <strong>Coach:</strong> Scott J. Kramer`
         };
       }
 
       function updateDiagnosticUI() {
-        currentRec = computeFocusRecommendation(selectedProfile, selectedGoal);
+        currentRec = computeFocusRecommendation(selectedProfile, selectedStyle, selectedAverage, selectedGoal);
         recBadgeEl.textContent = `HONEST RECOMMENDATION // ${currentRec.sessionLabel.toUpperCase()}`;
+        renderDiagChips(recChipsEl, [
+          profileLabels[selectedProfile],
+          styleLabels[selectedStyle],
+          averageLabels[selectedAverage]
+        ]);
         recTitleEl.textContent = currentRec.title;
         recPlanEl.textContent = currentRec.plan;
+        renderDiagList(recFocusListEl, currentRec.focusPoints);
+        renderDiagList(recBringListEl, currentRec.bringItems);
         recMetaEl.innerHTML = currentRec.meta;
       }
 
-      document.querySelectorAll('#diag-profile-group .diag-option-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#diag-profile-group .diag-option-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          selectedProfile = btn.dataset.profile;
-          updateDiagnosticUI();
+      function bindDiagGroup(selector, dataKey, onSelect) {
+        const buttons = document.querySelectorAll(`${selector} .diag-option-btn`);
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => {
+              b.classList.remove('selected');
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
+            onSelect(btn.dataset[dataKey]);
+            updateDiagnosticUI();
+          });
         });
-      });
+      }
 
-      document.querySelectorAll('#diag-goal-group .diag-option-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#diag-goal-group .diag-option-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          selectedGoal = btn.dataset.goal;
-          updateDiagnosticUI();
-        });
-      });
+      bindDiagGroup('#diag-profile-group', 'profile', (val) => { selectedProfile = val; });
+      bindDiagGroup('#diag-style-group', 'style', (val) => { selectedStyle = val; });
+      bindDiagGroup('#diag-average-group', 'average', (val) => { selectedAverage = val; });
+      bindDiagGroup('#diag-goal-group', 'goal', (val) => { selectedGoal = val; });
 
       updateDiagnosticUI();
 
@@ -4679,7 +4975,17 @@
       if (prefillFocusBtn) {
         prefillFocusBtn.addEventListener('click', () => {
           if (!currentRec) return;
-          const noteText = `Focus Finder:\n- Profile: ${profileLabels[selectedProfile]}\n- Goal: ${goalLabels[selectedGoal]}\n- Suggested path: ${currentRec.title}`;
+          const focusBullets = currentRec.focusPoints.map((p) => `- ${p}`).join('\n');
+          const noteText = [
+            'Starting Point Finder:',
+            `- Profile: ${profileLabels[selectedProfile]}`,
+            `- Delivery Style: ${styleLabels[selectedStyle]}`,
+            `- Current Average: ${averageLabels[selectedAverage]}`,
+            `- Primary Goal: ${goalLabels[selectedGoal]}`,
+            `- Suggested Path: ${currentRec.title}`,
+            'First-Session Game Plan:',
+            focusBullets
+          ].join('\n');
           prefillBookingForm({
             form: 'booking',
             ageGroup: profileToAgeGroup[selectedProfile],
@@ -4688,7 +4994,7 @@
             preferredCoach: 'Scott J. Kramer (Founder & Lead Coach)',
             goals: noteText
           });
-          showToast('Booking Pre-Filled', `Added your "${currentRec.sessionLabel}" focus details below.`);
+          showToast('Booking Pre-Filled', `Added your "${currentRec.sessionLabel}" game plan below.`);
         });
       }
 
