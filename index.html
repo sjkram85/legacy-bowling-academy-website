@@ -471,6 +471,8 @@
     }
 
     .desktop-nav a {
+      position: relative;
+      padding: 6px 0;
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-secondary);
@@ -478,8 +480,27 @@
       white-space: nowrap;
     }
 
-    .desktop-nav a:hover {
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
       color: var(--accent-sky);
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-sky));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .desktop-nav a.active::after {
+      transform: scaleX(1);
     }
 
     .header-actions {
@@ -681,6 +702,42 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
+    }
+
+    .hero-pricing-note {
+      margin-top: 18px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .hero-pricing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+      flex-shrink: 0;
+    }
+
+    .hero-pricing-note strong {
+      color: var(--text-white);
+      font-weight: 700;
+    }
+
+    .hero-pricing-note a {
+      color: var(--accent-cyan);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .hero-pricing-note a:hover {
+      color: var(--accent-sky);
     }
 
     /* 3 Bordered Trust Stat Cards (Matches LCS 25+ Years / Certified / Open-Book) */
@@ -3632,11 +3689,6 @@
       color: var(--accent-cyan);
     }
 
-    #endpoint-placeholder {
-      margin-top: 0;
-      margin-bottom: 18px;
-    }
-
     /* =========================================================================
        12. FOOTER (Exact LCS 12-Col 3-Zone Grid + Bottom Bar)
        ========================================================================= */
@@ -3963,6 +4015,13 @@
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </a>
+          </div>
+
+          <div class="hero-pricing-note">
+            <span class="hero-pricing-dot" aria-hidden="true"></span>
+            <strong>$100 All-Inclusive</strong>
+            <span>&middot; Lane lineage included &middot;</span>
+            <a href="#packages">Save with 2-, 4-, or 6-session packs &rarr;</a>
           </div>
 
           <!-- 3 Bordered Trust Stat Cards (Exact LCS Motif) -->
@@ -4873,7 +4932,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Yes! A single lesson or multi-session pack makes a great gift for birthdays, holidays, or league teammates. Send an inquiry below with the recipient&rsquo;s name and your email for billing&mdash;we&rsquo;ll email an invoice (PayPal, Venmo <code>@LegacyBrands</code>, or cash) and coordinate the lane time whenever they&rsquo;re ready.
+              Yes! A single lesson or multi-session pack makes a great gift for birthdays, holidays, or league teammates. Send an inquiry below with the recipient&rsquo;s name and your email for billing&mdash;we&rsquo;ll email an invoice (PayPal, Venmo (@LegacyBrands), or cash) and coordinate the lane time whenever they&rsquo;re ready.
             </div>
           </div>
         </div>
@@ -5277,11 +5336,13 @@
         return ok;
       }
 
+      const DIRECT_CONTACT_EMAIL = 'info@legacybowlingacademy.com';
       const copyEmailBtn = document.getElementById('copy-email-btn');
       const directEmailText = document.getElementById('direct-email-text');
-      if (copyEmailBtn && directEmailText) {
+      if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', async () => {
-          const email = directEmailText.textContent.trim();
+          const domEmail = directEmailText ? directEmailText.textContent.trim() : '';
+          const email = domEmail && !domEmail.includes('[email') ? domEmail : DIRECT_CONTACT_EMAIL;
           try {
             const ok = await copyText(email);
             if (ok) {
@@ -6438,8 +6499,6 @@
       function applyDeskConfig() {
         const endpoint = configuredHttpsUrl(ACADEMY_ENDPOINT);
         const payment = configuredHttpsUrl(PAYMENT_LINK);
-        const endpointNote = document.getElementById('endpoint-placeholder');
-        if (endpointNote) endpointNote.hidden = endpoint !== '';
 
         const paySoon = document.getElementById('pay-soon');
         const payLive = document.getElementById('pay-live');
@@ -6941,6 +7000,47 @@
           closeTechLightbox();
         }
       });
+
+      /* --------------------------------------------------------------------
+         9. DESKTOP NAV ACTIVE SECTION SCROLL-SPY
+         -------------------------------------------------------------------- */
+      const desktopNavLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"]'));
+      const spyTargets = desktopNavLinks
+        .map((link) => {
+          const id = (link.getAttribute('href') || '').slice(1);
+          const section = id ? document.getElementById(id) : null;
+          return section ? { id, link, section } : null;
+        })
+        .filter(Boolean);
+
+      function setActiveNavSection(activeId) {
+        spyTargets.forEach((item) => {
+          const isActive = item.id === activeId;
+          item.link.classList.toggle('active', isActive);
+          if (isActive) {
+            item.link.setAttribute('aria-current', 'location');
+          } else {
+            item.link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && spyTargets.length) {
+        const visibleIds = new Set();
+        const spyObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visibleIds.add(entry.target.id);
+            else visibleIds.delete(entry.target.id);
+          });
+          const match = spyTargets.find((t) => visibleIds.has(t.id));
+          if (match) setActiveNavSection(match.id);
+          else if (window.scrollY < 160) setActiveNavSection('');
+        }, {
+          rootMargin: '-25% 0px -60% 0px',
+          threshold: 0
+        });
+        spyTargets.forEach((t) => spyObserver.observe(t.section));
+      }
 
     })();
   </script>
