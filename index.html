@@ -5142,6 +5142,7 @@
                       <option value="private lesson">Private lesson</option>
                       <option value="clinic-camp">Clinic or camp</option>
                       <option value="youth program">Youth program</option>
+                      <option value="become a coach">Become a coach</option>
                     </select>
                   </div>
                   <div class="field-group">
@@ -6620,12 +6621,12 @@
           prefillBookingForm({
             form: 'inquiry',
             ageGroup: 'adult',
-            program: '',
+            program: 'become a coach',
             preferredCoach: 'Scott J. Kramer (Founder & Lead Coach)',
             goals: 'Coaching staff inquiry',
             message: 'Coaching staff inquiry:\n- USBC certification level:\n- SafeSport status:\n- Specialties (youth, adult, senior, mental game, video):\n'
           });
-          showToast('Coaching inquiry ready', 'The form is set to a staff inquiry. Add your certification details.');
+          showToast('Coaching inquiry ready', 'The form is set to Become a coach. Add your certification details.');
         });
       }
 
@@ -6757,11 +6758,13 @@
         const programMap = {
           'private lesson': 'Private Lesson',
           'clinic-camp': 'Clinic or Camp',
-          'youth program': 'Youth Program'
+          'youth program': 'Youth Program',
+          'become a coach': 'Become a Coach'
         };
         const ageLabel = ageMap[payload.ageGroup] || payload.ageGroup || 'Adult';
         const programLabel = programMap[payload.program] || payload.program || '';
-        const requestLabel = payload.form === 'inquiry' ? 'General Inquiry' : 'Booking Request';
+        const isCoachApp = payload.program === 'become a coach';
+        const requestLabel = isCoachApp ? 'Coaching Inquiry' : (payload.form === 'inquiry' ? 'General Inquiry' : 'Booking Request');
         const refCode = refId ? String(refId).slice(0, 8).toUpperCase() : '';
 
         let pkgValue = '';
@@ -6783,7 +6786,7 @@
         const rows = [];
         if (refCode) rows.push(['Reference', `#${refCode}`]);
         rows.push(['Request Type', requestLabel]);
-        if (payload.name) rows.push(['Bowler', `${payload.name} (${ageLabel})`]);
+        if (payload.name) rows.push([isCoachApp ? 'Applicant' : 'Bowler', isCoachApp ? payload.name : `${payload.name} (${ageLabel})`]);
         if (payload.guardian) rows.push(['Parent / Guardian', payload.guardian]);
         if (payload.email) rows.push(['Email', payload.email]);
         if (payload.phone) rows.push(['Phone', payload.phone]);
@@ -6829,6 +6832,7 @@
       function showResult(state, payload, refId) {
         const refCode = refId ? String(refId).slice(0, 8).toUpperCase() : '';
         const isInquiry = payload.form === 'inquiry';
+        const isCoachApp = payload.program === 'become a coach';
         const copy = {
           fallback: {
             badge: 'Email ready',
@@ -6837,10 +6841,12 @@
           },
           success: {
             badge: refCode ? 'Confirmed' : 'Sent',
-            heading: isInquiry ? 'Your inquiry has been received' : 'Your booking request has been received',
-            body: refCode
-              ? `A confirmation email is on its way to ${payload.email}. We'll reply within one business day to confirm your lane time at Forest Hill Lanes—and nothing has been charged.`
-              : `We've sent your request to the academy and will reply within one business day. If you need anything sooner, email info@legacybowlingacademy.com.`
+            heading: isCoachApp ? 'Your coaching inquiry has been received' : (isInquiry ? 'Your inquiry has been received' : 'Your booking request has been received'),
+            body: isCoachApp
+              ? `A confirmation email is on its way to ${payload.email}. We'll review your coaching background and reply within one business day.`
+              : (refCode
+                ? `A confirmation email is on its way to ${payload.email}. We'll reply within one business day to confirm your lane time at Forest Hill Lanes—and nothing has been charged.`
+                : `We've sent your request to the academy and will reply within one business day. If you need anything sooner, email info@legacybowlingacademy.com.`)
           },
           error: {
             badge: 'Not sent',
@@ -6901,7 +6907,7 @@
       function validate(payload) {
         clearInvalid();
         const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
-        const programs = ['private lesson', 'clinic-camp', 'youth program'];
+        const programs = ['private lesson', 'clinic-camp', 'youth program', 'become a coach'];
         const ages = ['youth', 'adult', 'senior'];
         if (!payload.name) {
           markInvalid('full-name', 'Enter your name.');
@@ -6925,10 +6931,10 @@
             return false;
           }
           if (!programs.includes(payload.program)) {
-            markInvalid('program', 'Choose a program: private lesson, clinic or camp, or youth program.');
+            markInvalid('program', 'Choose a program: private lesson, clinic or camp, youth program, or become a coach.');
             return false;
           }
-          if (!payload.preferredTimes) {
+          if (payload.program !== 'become a coach' && !payload.preferredTimes) {
             markInvalid('preferred-times', 'Add the days and times that work for you.');
             return false;
           }
