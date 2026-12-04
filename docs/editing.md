@@ -9,7 +9,7 @@ Links in `index.html` stay relative so the GitHub Pages project path keeps worki
 Open `index.html` and find the academy desk config at the top of the page script:
 
 ```js
-const ACADEMY_ENDPOINT = 'https://legacy-control-center-api.legacycomputing.workers.dev/api/public/academy';
+const ACADEMY_ENDPOINT = 'https://timeless.legacycomputingservices.com/api/public/academy';
 const PAYMENT_LINK = '';
 const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596557673263';
 const YOUTUBE_URL = 'https://www.youtube.com/@LegacyBowlingAcademy';
@@ -21,9 +21,7 @@ Both values must be full `https://` URLs. Anything else is treated as blank.
 
 ### Booking and inquiry endpoint
 
-`ACADEMY_ENDPOINT` currently points to the Cloudflare Worker endpoint (`https://legacy-control-center-api.legacycomputing.workers.dev/api/public/academy`) backed by Cloudflare D1 (`Academy → Requests` in the Control Center).
-
-The form sends a JSON `POST` request with real CORS and shows a verified confirmation reference ID (`{ ok: true, id }`) once saved. Legacy Google Apps Script `/exec` URLs are also still supported automatically via `no-cors` form POST if `ACADEMY_ENDPOINT` is ever switched to `script.google.com`.
+`ACADEMY_ENDPOINT` currently points to the Timeless Centurion Cloudflare Worker endpoint (`https://timeless.legacycomputingservices.com/api/public/academy`) backed by Cloudflare D1 (`Academy → Requests` in the Control Center), with automated alert emails to the coach and confirmation emails to the bowler. Legacy Google Apps Script `/exec` URLs are also still supported automatically via `no-cors` form POST if `ACADEMY_ENDPOINT` is ever switched to `script.google.com`.
 
 While `ACADEMY_ENDPOINT` is blank, Book a lesson and Send an inquiry prepare a pre-filled email to info@legacybowlingacademy.com. The visitor has to send it.
 
@@ -44,6 +42,7 @@ Every request uses these fields:
 | email | Visitor's email |
 | phone | Phone number (required for a booking) |
 | ageGroup | `youth`, `adult`, or `senior` |
+| guardian | Parent or guardian full name (shown and required for `youth` bookings) |
 | program | `private lesson`, `clinic-camp`, or `youth program`. An inquiry that is not a program request may send this empty. |
 | preferredTimes | Days and times that work |
 | goals | What they want to work on. A private lesson also includes the session focus here. |
