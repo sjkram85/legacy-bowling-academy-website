@@ -3272,18 +3272,90 @@
       line-height: 1.62;
     }
 
-    .confirm-summary-pre {
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-well-deep);
-      border: 1px solid var(--border-slate);
+    .confirm-head-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .confirm-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(24, 162, 214, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      white-space: pre-wrap;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-sky);
+    }
+
+    .confirm-summary-card {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.78);
+      border: 1px solid var(--border-slate);
+      overflow: hidden;
+    }
+
+    .confirm-summary-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-slate);
+      background: rgba(15, 23, 42, 0.65);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .confirm-summary-list {
+      margin: 0;
+      padding: 4px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .confirm-summary-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
+    }
+
+    .confirm-summary-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 520px) {
+      .confirm-summary-row {
+        grid-template-columns: 138px 1fr;
+        gap: 14px;
+        align-items: baseline;
+      }
+    }
+
+    .confirm-summary-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .confirm-summary-row dd {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+      white-space: pre-line;
       word-break: break-word;
-      line-height: 1.62;
     }
 
     .confirm-actions {
@@ -4724,19 +4796,25 @@
             </noscript>
 
             <div id="confirmation-card" class="confirmation-card" aria-live="polite">
-              <div class="confirm-badge">
-                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
-                </svg>
-                <span id="confirm-badge-text">Not sent</span>
+              <div class="confirm-head-row">
+                <div class="confirm-badge">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                  </svg>
+                  <span id="confirm-badge-text">Not sent</span>
+                </div>
+                <span id="confirm-ref-pill" class="confirm-ref-pill" hidden></span>
               </div>
               <h3 id="confirm-heading" class="confirm-heading" tabindex="-1">Online booking is not connected yet</h3>
               <p id="confirm-body" class="confirm-body"></p>
-              <pre id="confirm-summary-pre" class="confirm-summary-pre"></pre>
+              <div id="confirm-summary-card" class="confirm-summary-card" hidden>
+                <div class="confirm-summary-head">REQUEST SUMMARY</div>
+                <dl id="confirm-summary-list" class="confirm-summary-list"></dl>
+              </div>
               <div class="confirm-actions">
                 <a id="mailto-launch-btn" href="#" class="btn btn-primary">Open in Email App</a>
-                <button type="button" id="copy-summary-btn" class="btn btn-secondary">Copy Summary</button>
-                <button type="button" id="reset-form-btn" class="btn btn-ghost-cyan">Start over</button>
+                <button type="button" id="copy-summary-btn" class="btn btn-secondary">Copy Confirmation</button>
+                <button type="button" id="reset-form-btn" class="btn btn-ghost-cyan">Send Another Request</button>
               </div>
             </div>
           </div>
@@ -6185,13 +6263,16 @@
          accept it. The browser cannot read that reply. A blank endpoint
          prepares a mailto instead of pretending the request was sent.
          ---------------------------------------------------------------------- */
-      const confirmSummaryPre = document.getElementById('confirm-summary-pre');
+      const confirmSummaryCard = document.getElementById('confirm-summary-card');
+      const confirmSummaryList = document.getElementById('confirm-summary-list');
+      const confirmRefPill = document.getElementById('confirm-ref-pill');
       const mailtoLaunchBtn = document.getElementById('mailto-launch-btn');
       const copySummaryBtn = document.getElementById('copy-summary-btn');
       const resetFormBtn = document.getElementById('reset-form-btn');
       const confirmBadgeText = document.getElementById('confirm-badge-text');
       const confirmHeading = document.getElementById('confirm-heading');
       const confirmBody = document.getElementById('confirm-body');
+      let lastSummaryText = '';
 
       const PAYLOAD_KEYS = [
         'form',
@@ -6240,50 +6321,100 @@
         };
       }
 
-      function summaryFor(payload, state) {
+      function buildSummaryRows(payload, refId) {
+        const ageMap = { youth: 'Youth', adult: 'Adult', senior: 'Senior' };
+        const programMap = {
+          'private lesson': 'Private Lesson',
+          'clinic-camp': 'Clinic or Camp',
+          'youth program': 'Youth Program'
+        };
+        const ageLabel = ageMap[payload.ageGroup] || payload.ageGroup || 'Adult';
+        const programLabel = programMap[payload.program] || payload.program || '';
+        const requestLabel = payload.form === 'inquiry' ? 'General Inquiry' : 'Booking Request';
+        const refCode = refId ? String(refId).slice(0, 8).toUpperCase() : '';
+
+        let pkgValue = '';
+        let focusValue = '';
+        const goalLines = [];
+        String(payload.goals || '').split(/\r?\n/).forEach((rawLine) => {
+          const line = rawLine.trim();
+          if (!line) return;
+          if (!pkgValue && /^Package:\s*/i.test(line)) {
+            pkgValue = line.replace(/^Package:\s*/i, '').trim();
+          } else if (!focusValue && /^Session focus:\s*/i.test(line)) {
+            focusValue = line.replace(/^Session focus:\s*/i, '').trim();
+          } else {
+            goalLines.push(line);
+          }
+        });
+        const cleanGoals = goalLines.join('\n');
+
+        const rows = [];
+        if (refCode) rows.push(['Reference', `#${refCode}`]);
+        rows.push(['Request Type', requestLabel]);
+        if (payload.name) rows.push(['Bowler', `${payload.name} (${ageLabel})`]);
+        if (payload.guardian) rows.push(['Parent / Guardian', payload.guardian]);
+        if (payload.email) rows.push(['Email', payload.email]);
+        if (payload.phone) rows.push(['Phone', payload.phone]);
+        if (programLabel) rows.push(['Program', programLabel]);
+        if (pkgValue) rows.push(['Package', pkgValue]);
+        if (focusValue) rows.push(['Session Focus', focusValue]);
+        if (payload.preferredTimes) rows.push(['Preferred Times', payload.preferredTimes]);
+        if (cleanGoals) rows.push(['Goals', cleanGoals]);
+        if (payload.message) rows.push(['Message', payload.message]);
+        rows.push(['Location', 'Forest Hill Lanes · 1 Maurice Dr, Forest Hill, MD 21050']);
+        return rows;
+      }
+
+      function renderSummaryCard(rows) {
+        if (!confirmSummaryList) return;
+        confirmSummaryList.innerHTML = '';
+        rows.forEach(([label, value]) => {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'confirm-summary-row';
+          const dt = document.createElement('dt');
+          dt.textContent = label;
+          const dd = document.createElement('dd');
+          dd.textContent = value;
+          rowEl.appendChild(dt);
+          rowEl.appendChild(dd);
+          confirmSummaryList.appendChild(rowEl);
+        });
+      }
+
+      function summaryFor(payload, state, refId) {
         const kind = payload.form === 'inquiry' ? 'INQUIRY' : 'BOOKING REQUEST';
-        const intro = state === 'success'
-          ? 'Copy of what this browser handed to the academy desk.'
-          : 'Prepared by the website. Not sent until you email it.';
+        const rows = buildSummaryRows(payload, refId);
+        const header = state === 'success'
+          ? `LEGACY BOWLING ACADEMY — ${kind} CONFIRMATION`
+          : `LEGACY BOWLING ACADEMY — ${kind}`;
         return [
-          `LEGACY BOWLING ACADEMY — ${kind}`,
-          intro,
+          header,
           '',
-          `form: ${payload.form}`,
-          `name: ${payload.name}`,
-          `email: ${payload.email}`,
-          `phone: ${payload.phone}`,
-          `ageGroup: ${payload.ageGroup}`,
-          ...(payload.guardian ? [`guardian: ${payload.guardian}`] : []),
-          `program: ${payload.program}`,
-          `preferredTimes: ${payload.preferredTimes}`,
-          `goals: ${payload.goals}`,
-          `message: ${payload.message}`,
-          `preferredCoach: ${payload.preferredCoach}`,
-          'source: legacy-bowling-academy',
-          'Home center: Forest Hill Lanes, 1 Maurice Dr, Forest Hill, MD 21050'
+          ...rows.map(([label, value]) => `${label}: ${value}`)
         ].join('\n');
       }
 
       function showResult(state, payload, refId) {
-        const refTag = refId ? ` (Ref: ${String(refId).slice(0, 8).toUpperCase()})` : '';
+        const refCode = refId ? String(refId).slice(0, 8).toUpperCase() : '';
+        const isInquiry = payload.form === 'inquiry';
         const copy = {
           fallback: {
             badge: 'Email ready',
             heading: 'Your request email is ready to send',
-            body: 'Nothing has been sent yet. Click below to open this request in your email app to info@legacybowlingacademy.com, or copy the summary and send it manually.'
+            body: 'Nothing has been sent yet. Click below to open this request in your email app to info@legacybowlingacademy.com, or copy the confirmation below.'
           },
           success: {
-            badge: refId ? 'Confirmed' : 'Handed off',
-            heading: refId ? 'Your request has been received' : 'Your request left this page',
-            body: refId
-              ? `Your request has been logged${refTag}, and a confirmation email is on its way to ${payload.email}. We will reply within one business day to confirm your lane time—and nothing has been charged. If you need anything sooner, email info@legacybowlingacademy.com.`
-              : 'We handed it to the academy desk. This kind of form post does not come back with a receipt, so the page cannot prove it arrived. We will reply within one business day. If you do not hear back, email info@legacybowlingacademy.com. Nothing is stored on this website.'
+            badge: refCode ? 'Confirmed' : 'Sent',
+            heading: isInquiry ? 'Your inquiry has been received' : 'Your booking request has been received',
+            body: refCode
+              ? `A confirmation email is on its way to ${payload.email}. We'll reply within one business day to confirm your lane time at Forest Hill Lanes—and nothing has been charged.`
+              : `We've sent your request to the academy and will reply within one business day. If you need anything sooner, email info@legacybowlingacademy.com.`
           },
           error: {
             badge: 'Not sent',
             heading: 'That request did not go through',
-            body: 'The academy desk did not get this. Nothing was marked as sent. Try again, or email the summary to info@legacybowlingacademy.com.'
+            body: 'We could not submit this right now. Try again, or copy the summary below and email it to info@legacybowlingacademy.com.'
           },
           dropped: {
             badge: 'Received',
@@ -6298,20 +6429,27 @@
         else confirmationCard.classList.add('is-fallback');
 
         confirmBadgeText.textContent = copy.badge;
+        if (confirmRefPill) {
+          confirmRefPill.hidden = !(state === 'success' && refCode);
+          if (refCode) confirmRefPill.textContent = `REF #${refCode}`;
+        }
         confirmHeading.textContent = copy.heading;
         confirmBody.textContent = copy.body;
 
         const showSummary = state !== 'dropped';
-        confirmSummaryPre.hidden = !showSummary;
+        if (confirmSummaryCard) confirmSummaryCard.hidden = !showSummary;
         copySummaryBtn.hidden = !showSummary;
         mailtoLaunchBtn.hidden = state === 'success' || state === 'dropped';
 
         if (showSummary) {
-          const summaryText = summaryFor(payload, state);
-          confirmSummaryPre.textContent = summaryText;
-          const subject = encodeURIComponent(`Legacy Bowling Academy ${payload.form}: ${payload.name}`);
-          const mailBody = encodeURIComponent(summaryText);
+          const rows = buildSummaryRows(payload, refId);
+          renderSummaryCard(rows);
+          lastSummaryText = summaryFor(payload, state, refId);
+          const subject = encodeURIComponent(`Legacy Bowling Academy ${isInquiry ? 'Inquiry' : 'Booking'}: ${payload.name}`);
+          const mailBody = encodeURIComponent(lastSummaryText);
           mailtoLaunchBtn.href = `mailto:info@legacybowlingacademy.com?subject=${subject}&body=${mailBody}`;
+        } else {
+          lastSummaryText = '';
         }
 
         if (bookingForm) bookingForm.style.display = 'none';
@@ -6445,7 +6583,7 @@
 
       if (copySummaryBtn) {
         copySummaryBtn.addEventListener('click', async () => {
-          const textToCopy = confirmSummaryPre.textContent || '';
+          const textToCopy = lastSummaryText || '';
           try {
             const copied = await copyText(textToCopy);
             showToast(
