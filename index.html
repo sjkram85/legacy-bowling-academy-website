@@ -2233,6 +2233,278 @@
       line-height: 1.66;
     }
 
+    .recap-showcase-header {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recap-showcase {
+      margin-top: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .recap-showcase {
+        padding: 30px 32px;
+      }
+    }
+
+    .recap-chrome-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .recap-chrome-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .recap-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+      flex-shrink: 0;
+    }
+
+    .recap-chrome-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .recap-sample-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .recap-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .recap-body-grid {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .recap-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .recap-subcard {
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 19, 30, 0.88);
+      border: 1px solid var(--border-slate);
+    }
+
+    .recap-subcard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .recap-subcard-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .recap-subcard-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .recap-notes-well {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recap-notes-well p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .recap-drill-counter {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .recap-drill-counter.all-done {
+      color: var(--accent-emerald);
+    }
+
+    .recap-drill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recap-drill-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .recap-drill-item:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .recap-drill-item.checked {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .recap-drill-item.checked span {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .recap-drill-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #10B981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .recap-video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recap-clip-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+
+    .recap-clip-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(24, 162, 214, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .recap-clip-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-sky);
+    }
+
+    .recap-clip-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 2px;
+    }
+
+    .recap-clip-note {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-top: 3px;
+    }
+
+    .recap-showcase-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-slate);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .recap-showcase-footer p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
     /* =========================================================================
        8. SECTION // BOWLER STORIES (Exact Match to LCS #testimonials Coming Soon)
        ========================================================================= */
@@ -3692,6 +3964,114 @@
             <p>
               Real improvement takes persistence and focus. You walk away with simple drills, clear mental cues, and any pro shop surface or fit notes ready for independent pro shops so every practice game counts.
             </p>
+          </div>
+        </div>
+
+        <!-- Student Lesson Recap & Video Analysis Preview (Anonymized Real Example) -->
+        <div id="recap-preview" class="recap-showcase-header">
+          <div class="eyebrow">WHAT YOU WALK AWAY WITH</div>
+          <h3 class="staff-subheading" style="margin-top:4px;">Inside a Real Student Lesson Recap</h3>
+          <p class="section-lead" style="margin-top:4px;">
+            Every session includes a private digital recap&mdash;plain-English coaching notes, interactive practice drills, and slow-motion video analysis you can pull up on your phone before league or practice.
+          </p>
+        </div>
+
+        <div class="cyber-panel cyber-panel-xl recap-showcase shadow-cyber-cyan">
+          <div class="recap-chrome-bar">
+            <div class="recap-chrome-title">
+              <span class="recap-live-dot" aria-hidden="true"></span>
+              <span>STUDENT LESSON RECAP // TIMELESS CENTURION PORTAL</span>
+            </div>
+            <div class="recap-chrome-meta">
+              <span class="recap-sample-pill">Anonymized Example</span>
+              <span>Forest Hill Lanes &middot; Coach Scott J. Kramer</span>
+            </div>
+          </div>
+
+          <div class="recap-body-grid">
+            <article class="recap-subcard">
+              <div class="recap-subcard-head">
+                <div>
+                  <div class="recap-subcard-eyebrow">KEY TAKEAWAYS</div>
+                  <h4 class="recap-subcard-title">Coaching Notes</h4>
+                </div>
+              </div>
+              <div class="recap-notes-well">
+                <p>
+                  First off, you already have a lot of really good stuff going for you&mdash;your setup before you start moving is super calm and repeatable, you keep your eyes locked on your target all the way through the shot, and you finish strong with a great follow-through instead of stopping your arm short at the line.
+                </p>
+                <p>
+                  What we really unlocked today was your timing. At the very beginning of our session, your feet were getting just a half-step ahead of the ball, which made you rush your swing at the bottom and fall off to the right a little bit after letting go. Once we got you pushing the ball smoothly into the swing right on your first step, everything freed up&mdash;your swing got way more effortless, the ball stayed much closer to your ankle, and you started holding your finish right at the foul line until the ball hit the pins.
+                </p>
+                <p>
+                  For league and practice this week, don't overthink anything&mdash;just focus on starting the ball smoothly on Step 1 and holding that finish at the line. Have a teammate or family member grab a quick video from behind during league night so we can see how it looks in real competition, and when we get together for Session 2, I'll pull up the side-by-side video so you can see the difference for yourself before we jump into spare shooting!
+                </p>
+              </div>
+            </article>
+
+            <div class="recap-stack">
+              <article class="recap-subcard">
+                <div class="recap-subcard-head">
+                  <div>
+                    <div class="recap-subcard-eyebrow">PRACTICE PLAN</div>
+                    <h4 class="recap-subcard-title">Next Steps &amp; Drills</h4>
+                  </div>
+                  <span id="recap-drill-counter" class="recap-drill-counter">0 / 2 COMPLETED</span>
+                </div>
+                <div class="recap-drill-list">
+                  <label class="recap-drill-item">
+                    <input type="checkbox" class="recap-drill-checkbox" />
+                    <span>Stand upright when you release the ball, and keep your eyes locked on the arrows through your release.</span>
+                  </label>
+                  <label class="recap-drill-item">
+                    <input type="checkbox" class="recap-drill-checkbox" />
+                    <span>Keep your arm straight through release (&ldquo;shaking hands with the pin&rdquo;) and hold your finish at the foul line.</span>
+                  </label>
+                </div>
+              </article>
+
+              <article class="recap-subcard">
+                <div class="recap-subcard-head">
+                  <div>
+                    <div class="recap-subcard-eyebrow">VIDEO ANALYSIS</div>
+                    <h4 class="recap-subcard-title">Slow-Motion &amp; Side-by-Side Clips</h4>
+                  </div>
+                </div>
+                <div class="recap-video-list">
+                  <div class="recap-clip-row">
+                    <div class="recap-clip-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="recap-clip-tag">REAR ANGLE &middot; 0:14</div>
+                      <div class="recap-clip-title">Step 1 Pushaway &amp; Timing Checkpoint</div>
+                      <div class="recap-clip-note">Shows feet getting a half-step ahead of the swing at baseline, then smoothing out once pushaway starts on Step 1.</div>
+                    </div>
+                  </div>
+                  <div class="recap-clip-row">
+                    <div class="recap-clip-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="recap-clip-tag">SIDE-BY-SIDE &middot; 0:28</div>
+                      <div class="recap-clip-title">Foul-Line Balance &amp; Straight Follow-Through</div>
+                      <div class="recap-clip-note">Side-by-side clip comparing baseline drift vs. closer ankle clearance, upright posture, and holding the finish through the pins.</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="recap-showcase-footer">
+            <p>
+              Try checking off a drill above. After your lesson, your own private recap link and video takeaways are emailed straight to you&mdash;no app required.
+            </p>
+            <a href="#contact" class="btn btn-primary">Book a 1-on-1 Session &rarr;</a>
           </div>
         </div>
       </div>
@@ -5271,6 +5651,23 @@
           });
           showToast('Booking Pre-Filled', `Added your "${currentRec.sessionLabel}" game plan below.`);
         });
+      }
+
+      const recapCheckboxes = document.querySelectorAll('.recap-showcase .recap-drill-checkbox');
+      const recapDrillCounter = document.getElementById('recap-drill-counter');
+      if (recapCheckboxes.length && recapDrillCounter) {
+        const updateRecapCounter = () => {
+          let done = 0;
+          recapCheckboxes.forEach((cb) => {
+            const label = cb.closest('.recap-drill-item');
+            if (label) label.classList.toggle('checked', cb.checked);
+            if (cb.checked) done += 1;
+          });
+          recapDrillCounter.textContent = `${done} / ${recapCheckboxes.length} COMPLETED`;
+          recapDrillCounter.classList.toggle('all-done', done === recapCheckboxes.length);
+        };
+        recapCheckboxes.forEach((cb) => cb.addEventListener('change', updateRecapCounter));
+        updateRecapCounter();
       }
 
       /* ----------------------------------------------------------------------
