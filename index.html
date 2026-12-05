@@ -3976,6 +3976,14 @@
     </nav>
   </header>
 
+  <div id="academy-promo-banner" hidden style="background:linear-gradient(90deg,rgba(24,162,214,0.16),rgba(52,211,153,0.14));border-bottom:1px solid rgba(56,189,248,0.32);padding:10px 16px;">
+    <div class="container" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;font-size:13.5px;">
+      <span id="academy-promo-badge" style="display:inline-flex;padding:2px 9px;border-radius:999px;background:rgba(24,162,214,0.22);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-family:var(--font-mono,monospace);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Clinic Alert</span>
+      <span id="academy-promo-text" style="color:#f1f5f9;font-weight:500;"></span>
+      <a id="academy-promo-cta" href="#contact" style="color:#34d399;font-weight:700;text-decoration:underline;text-underline-offset:3px;">Book a Spot &rarr;</a>
+    </div>
+  </div>
+
   <main id="top">
     <!-- ======================================================================
          2. HERO SECTION (Exact LCS Layout + Cyber Matrix Backdrop)
@@ -6634,6 +6642,82 @@
       syncSessionFocusVisibility();
       syncGuardianVisibility();
       applyDeskConfig();
+
+      (function hydrateAcademyLiveCms() {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+        fetch('https://timeless.legacycomputingservices.com/api/public/academy/site', {
+          signal: ctrl ? ctrl.signal : undefined
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((payload) => {
+            if (!payload || !payload.ok || !payload.site) return;
+            const s = payload.site;
+
+            if (s.promoBanner && s.promoBanner.enabled && s.promoBanner.text) {
+              const bar = document.getElementById('academy-promo-banner');
+              const bBadge = document.getElementById('academy-promo-badge');
+              const bText = document.getElementById('academy-promo-text');
+              const bCta = document.getElementById('academy-promo-cta');
+              if (bar && bBadge && bText && bCta) {
+                bBadge.textContent = s.promoBanner.badge || 'Academy Update';
+                bText.textContent = s.promoBanner.text;
+                bCta.textContent = `${s.promoBanner.ctaLabel || 'Learn More'} →`;
+                if (s.promoBanner.ctaHref) bCta.href = s.promoBanner.ctaHref;
+                bar.hidden = false;
+              }
+            }
+
+            if (s.social) {
+              if (s.social.facebookUrl) {
+                const fbLink = document.getElementById('facebook-link');
+                const fbSoon = document.getElementById('facebook-soon');
+                if (fbLink && fbSoon) {
+                  fbLink.href = s.social.facebookUrl;
+                  fbLink.hidden = false;
+                  fbSoon.hidden = true;
+                }
+              }
+              if (s.social.youtubeUrl) {
+                const ytLink = document.getElementById('youtube-link');
+                const ytSoon = document.getElementById('youtube-soon');
+                if (ytLink && ytSoon) {
+                  ytLink.href = s.social.youtubeUrl;
+                  ytLink.hidden = false;
+                  ytSoon.hidden = true;
+                }
+              }
+            }
+
+            if (s.oculus && s.oculus.imageUrl && s.oculus.imageUrl.startsWith('/api/public/academy/media/')) {
+              const techImg = document.querySelector('#tech-zoom-open img');
+              if (techImg) {
+                techImg.src = 'https://timeless.legacycomputingservices.com' + s.oculus.imageUrl;
+              }
+            }
+
+            if (Array.isArray(s.testimonials) && s.testimonials[0] && s.testimonials[0].quote) {
+              const t0 = s.testimonials[0];
+              const qCard = document.querySelector('.observer-quote-card');
+              if (qCard) {
+                const eb = qCard.querySelector('.observer-quote-eyebrow');
+                const bq = qCard.querySelector('blockquote');
+                const authStrong = qCard.querySelector('.observer-quote-attrib strong');
+                const authSpan = qCard.querySelector('.observer-quote-attrib span:not(.observer-quote-monogram)');
+                const mono = qCard.querySelector('.observer-quote-monogram');
+                if (eb && t0.eyebrow) eb.textContent = t0.eyebrow;
+                if (bq) bq.textContent = `“${t0.quote}”`;
+                if (authStrong && t0.author) authStrong.textContent = t0.author;
+                if (authSpan && t0.detail) authSpan.textContent = t0.detail;
+                if (mono && t0.author) mono.textContent = t0.author.slice(0, 2).toUpperCase();
+              }
+            }
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+          });
+      })();
 
       /* ----------------------------------------------------------------------
          6. FAQ ACCORDION
