@@ -4956,7 +4956,7 @@
               </svg>
             </button>
             <div class="faq-content">
-              Yes&mdash;choose your single session ($100) or package ($180 / $340 / $480, all with lane lineage included) in the booking form below and complete secure checkout online (<strong>Card</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>, <strong>PayPal</strong>, or <strong>Venmo</strong>). Payment is required before your appointment is booked. As soon as payment clears, your request goes straight to Coach Scott to confirm your lane time at Forest Hill Lanes.
+              Yes&mdash;choose your single session ($100) or package ($180 / $340 / $480, all with lane lineage included) in the booking form below and complete secure checkout online (<strong>Card</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>, <strong>PayPal</strong>, or <strong>Venmo</strong>). Once complete, your request goes straight to Coach Scott to confirm your lane time at Forest Hill Lanes.
             </div>
           </div>
 
@@ -4993,9 +4993,9 @@
     <section id="pay" class="section section-band">
       <div class="container">
         <div class="eyebrow">BOOK &amp; PAY</div>
-        <h2 class="section-heading">Pay Upfront. Lock In Your Lesson.</h2>
+        <h2 class="section-heading">Simple Booking. All-Inclusive Pricing.</h2>
         <p class="section-lead">
-          Private lessons and multi-session packs are paid upfront at secure checkout ($100 single session, or $180 / $340 / $480 packs &mdash; lane lineage included). As soon as payment clears, your booking goes straight to Coach Scott to confirm your lane time at Forest Hill Lanes.
+          Choose a single session ($100) or multi-session pack ($180 / $340 / $480 &mdash; lane lineage included) and complete secure checkout online. Coach Scott confirms your lane window at Forest Hill Lanes as soon as your booking comes through.
         </p>
 
         <div class="pay-grid">
@@ -5007,7 +5007,7 @@
               <li><strong>Single sessions &amp; packages:</strong> Choose a <strong>$100 single session</strong> or save with a <strong>2- ($180)</strong>, <strong>4- ($340)</strong>, or <strong>6-session ($480)</strong> pack (valid 6 months).</li>
               <li><strong>Accepted payment methods:</strong> Pay securely with <strong>Card</strong>, <strong>Apple Pay</strong>, <strong>Google Pay</strong>, <strong>PayPal</strong>, or <strong>Venmo</strong>.</li>
               <li><strong>Lane lineage included:</strong> Every session fee covers lane lineage at Forest Hill Lanes&mdash;you do not need to pay a separate lane fee at the front desk.</li>
-              <li><strong>Payment first, then scheduling:</strong> Payment is required before an appointment is created. Gift lessons or prepaid pack holders can use the <strong>Send an inquiry</strong> tab below.</li>
+              <li><strong>Gifts &amp; prepaid packs:</strong> Already have a session pack or booking a lesson as a gift? Just use the <strong>Send an inquiry</strong> tab below.</li>
             </ul>
             <p class="field-hint" style="margin-top:16px;">
               Compare options: <a class="text-link" href="#packages">Single Sessions &amp; Multi-Session Packs &rarr;</a>
@@ -5016,9 +5016,9 @@
 
           <div class="cyber-panel cyber-panel-xl pay-card">
             <div class="eyebrow">CARD &middot; APPLE PAY &middot; GOOGLE PAY &middot; PAYPAL &middot; VENMO</div>
-            <h3 class="pay-title">Paid First, Confirmed Fast</h3>
+            <h3 class="pay-title">Fast, Secure Online Checkout</h3>
             <p>
-              Select your private lesson package in the booking form below and complete secure hosted checkout. The moment payment clears, your receipt is generated and Coach Scott receives your booking request to lock in your lane window at Forest Hill Lanes. This website never stores payment card numbers.
+              Select your private lesson package in the booking form below to reserve your spot and receive an instant receipt. Coach Scott then reaches out to finalize your lane window at Forest Hill Lanes. This website never stores payment card numbers.
             </p>
             <div class="pay-actions">
               <a href="#contact" class="btn btn-primary">Book a Session &rarr;</a>
@@ -6467,7 +6467,7 @@
         } else if (isPrivateLessonCheckout()) {
           const priceLabel = extractPackagePriceLabel();
           label.textContent = `Continue to Checkout — ${priceLabel}`;
-          note.textContent = 'Payment is required before your lesson appointment is booked. Next you’ll complete secure checkout (Card, Apple Pay, PayPal, or Venmo)—your booking goes straight to Coach Scott as soon as payment clears. Already have a prepaid pack? Use "Send an inquiry" above.';
+          note.textContent = 'Next step: secure checkout (Card, Apple Pay, PayPal, or Venmo). Already have a prepaid pack? Switch to "Send an inquiry" above.';
         } else if (currentMode === 'booking') {
           label.textContent = 'Send booking request';
           note.textContent = 'Sends your request straight to the Legacy Bowling Academy desk.';
