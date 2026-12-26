@@ -3829,30 +3829,43 @@
     .legacy-company {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.7rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .legacy-company:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .legacy-company img {
-      width: 30px;
+      width: 36px;
       height: auto;
+      flex-shrink: 0;
       display: block;
     }
 
     .legacy-company-kicker {
       display: block;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--text-dim);
+      color: var(--cyan-light, #7dd3fc);
     }
 
     .legacy-company-name {
       display: block;
-      margin-top: 1px;
+      margin-top: 0.15rem;
       font-family: var(--font-sans);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--text-primary, #f1f5f9);
     }
 
     .footer-legal-links {
@@ -5286,7 +5299,7 @@
           aria-label="Part of the Legacy Brand Family — Legacy Computing Services, LLC"
           style="text-decoration:none;"
         >
-          <img src="assets/legacy-umbrella-shield.png" width="30" height="32" alt="" />
+          <img src="assets/legacy-umbrella-shield.png" width="36" height="38" alt="" />
           <span>
             <span class="legacy-company-kicker">Part of the Legacy Brand Family</span>
             <span class="legacy-company-name">Legacy Computing Services, LLC</span>
